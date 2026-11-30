@@ -69,9 +69,9 @@ table.it{width:100%;border-collapse:collapse}table.it td,table.it th{padding:4px
 .sws{display:flex;gap:9px;align-items:center}
 .chip{border:1px solid var(--l);background:#fff;border-radius:6px;padding:5px 13px;cursor:pointer;font-size:13.5px}.chip.on{background:var(--bl);border-color:#b9d8ed;color:#2c78ad}
 #pv{position:fixed;inset:0;background:rgba(45,48,64,.55);display:none;overflow:auto;padding:16px;z-index:30}#pv.on{display:block}
-.pvt{max-width:800px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
+.pvt{max-width:1150px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
 .hd{font-weight:600;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--l)}
-.paper{background:#fff;color:var(--dc,#000);font-weight:var(--dw,400);width:794px;max-width:100%;min-height:1123px;margin:0 auto;padding:36px 44px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:'Sarabun','TH Sarabun New',serif;font-size:15.5px;line-height:1.5}
+.paper{background:#fff;color:var(--dc,#000);font-weight:var(--dw,400);width:var(--pw,794px);max-width:100%;min-height:var(--ph,1123px);margin:0 auto;padding:36px 44px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:'Sarabun','TH Sarabun New',serif;font-size:15.5px;line-height:1.5}
 .pw{overflow-x:auto}
 .ph{display:flex;align-items:center;gap:22px;border-bottom:3px solid #000;padding-bottom:12px}
 .ph img{height:96px;width:auto;max-width:200px;object-fit:contain}.ph .cn{font-size:19px;display:block;margin-bottom:4px}
@@ -101,7 +101,7 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 @media print{body{background:#fff}header,main,#nav,#md,#toast,.pvt{display:none!important}#pv{position:static;display:block;background:none;padding:0;overflow:visible}.paper{box-shadow:none;max-width:none;width:auto;min-height:0;margin:0;padding:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}}
 .mg{max-width:760px}
 #nav button{position:relative}
-.paper.land{width:1123px;min-height:794px;padding:22px 32px}
+.paper.land{padding:22px 32px}#pvb.lnd .paper .iv h1{margin:0 0 6px;font-size:19px}#pvb.lnd .ivh div{line-height:1.45}#pvb.lnd .ivt{font-size:12px;margin-bottom:6px}#pvb.lnd .ivt th,#pvb.lnd .ivt td{padding:1px 6px}#pvb.lnd .ivt th.h{font-size:13px;padding:3px}#pvb.lnd .ivs{margin:2px 0 8px}#pvb.lnd .ivg .sgl{height:40px}#pvb.lnd .ivb .pq img{width:84px;height:84px}
 .paper.land .iv h1{margin:0 0 8px;font-size:19px}
 .ivh{display:block}
 .ivc{display:block}.ivt{table-layout:fixed;font-size:12.5px}.ivt th,.ivt td{padding:4px 7px;overflow-wrap:anywhere}.ivt tr.sm td,.ivt th.h{font-size:13px}.ivt .nt{font-size:12px}
@@ -160,7 +160,7 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 <main id="main"></main>
 
 <div id="md"><div class="mbox"><div class="mh"><h3 id="mt"></h3><button class="x" onclick="closeM()">×</button></div><div id="mb"></div><div class="mf"><button class="btn g" onclick="closeM()">ยกเลิก</button><button class="btn" id="mok" onclick="okM()">บันทึก</button></div></div></div>
-<div id="pv"><div class="pvt"><label>สีตัวอักษร</label><select id="dsc" onchange="setDS()"><option value="#000000">ดำสนิท</option><option value="#222222">ดำนุ่ม</option><option value="#3d4152">เทาเข้ม</option><option value="#5b6070">เทา</option></select><label>น้ำหนักตัวอักษร</label><select id="dsw" onchange="setDS()"><option value="300">บาง</option><option value="400">ปกติ</option><option value="500">หนา</option><option value="600">หนามาก</option></select><label>ตัวหนา (หัวข้อ/ยอด)</label><select id="dsb" onchange="setDS()"><option value="500">ปานกลาง</option><option value="600">หนา</option><option value="700">หนามาก</option><option value="800">หนาที่สุด</option></select><button class="btn" onclick="window.print()">พิมพ์ / บันทึก PDF</button><button class="btn o" onclick="saveImg()">บันทึกเป็นรูปภาพ (PNG)</button><button class="btn o" onclick="closePv()">ปิด</button></div><div id="pvb"></div></div>
+<div id="pv"><div class="pvt"><label>สีตัวอักษร</label><select id="dsc" onchange="setDS()"><option value="#000000">ดำสนิท</option><option value="#222222">ดำนุ่ม</option><option value="#3d4152">เทาเข้ม</option><option value="#5b6070">เทา</option></select><label>น้ำหนักตัวอักษร</label><select id="dsw" onchange="setDS()"><option value="300">บาง</option><option value="400">ปกติ</option><option value="500">หนา</option><option value="600">หนามาก</option></select><label>ตัวหนา (หัวข้อ/ยอด)</label><select id="dsb" onchange="setDS()"><option value="500">ปานกลาง</option><option value="600">หนา</option><option value="700">หนามาก</option><option value="800">หนาที่สุด</option></select><label>ขนาดกระดาษ</label><select id="pgSz" onchange="setPg()"><option value="A3">A3</option><option value="A4">A4</option><option value="A5">A5</option><option value="B5">B5</option><option value="Letter">Letter</option><option value="Legal">Legal</option></select><label>การจัดวาง</label><select id="pgOr" onchange="setPg()"><option value="p">แนวตั้ง</option><option value="l">แนวนอน</option></select><button class="btn" onclick="window.print()">พิมพ์ / บันทึก PDF</button><button class="btn o" onclick="saveImg()">บันทึกเป็นรูปภาพ (PNG)</button><button class="btn o" onclick="closePv()">ปิด</button></div><div id="pvb"></div></div>
 <div id="toast"></div>
 <div id="lg"><div class="lb"><h3>เข้าสู่ระบบ</h3><p>ใช้อีเมลและรหัสผ่านบัญชี Supabase ของคุณ</p><label class="f">อีเมล</label><input id="lge" type="email" autocomplete="username"><label class="f">รหัสผ่าน</label><input id="lgp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><div id="lgm"></div><button class="btn" id="lgb" style="width:100%;justify-content:center" onclick="doLogin()">เข้าสู่ระบบ</button></div></div>
 
@@ -361,7 +361,7 @@ b+=tr('คอมมิชชั่นสุทธิ','คอมมิชชั�
 if(v.pOn)b+=tr('ค่าพรบ','คิดหลักการเดียวกับประกัน',pc(v.pr),m(r.pb),'ยอดหักค่าคอม');
 if(v.wOn)b+=tr('หัก ณ ที่จ่ายเบี้ยประกัน','หัก ภาษี ณ ที่จ่าย',pc(v.wr),m(r.w1),'');
 b+=tr('คงเหลือชำระเบี้ยประกัน','เบี้ยประกันรวม - คอมมิชชั่นสุทธิ','-',m(r.fin),'','sm');
-setPage(false);$('#pvb').innerHTML=`<div class="paper"><div class="pw iv"><h1><u>ใบแจ้งหนี้ / สรุปยอดชำระเบี้ยประกัน</u></h1>
+setPage(true);$('#pvb').innerHTML=`<div class="paper"><div class="pw iv"><h1><u>ใบแจ้งหนี้ / สรุปยอดชำระเบี้ยประกัน</u></h1>
 <div class="ivh">${h('เลขที่ใบแจ้งหนี้',esc(d.no))}${h('วันที่ออกเอกสาร',tdate(d.date))}${h('วันครบกำหนดชำระ',v.due?tdate(v.due):'')}</div>
 <div class="ivc"><div><table class="ivt"><colgroup><col style="width:20%"><col style="width:34%"><col style="width:18%"><col style="width:28%"></colgroup><tr><th class="h" colspan="4">ข้อมูลลูกค้า / รายละเอียดกรมธรรม์</th></tr>
 <tr><td class="lb">ชื่อลูกค้า/ผู้เอาประกัน</td><td>${esc(d.cname)}</td><td class="lb">กรมธรรม์เลขที่</td><td>${esc(v.pol)}</td></tr>
@@ -403,19 +403,26 @@ function setDS(){DS={c:$('#dsc').value,w:$('#dsw').value,b:$('#dsb').value};try{
 applyDS();
 function saveImg(){
 const el=document.querySelector('#pvb .paper');if(!el){toast('ไม่พบเอกสารที่จะบันทึก');return}
-const L=el.classList.contains('land');
-const run=()=>{toast('กำลังสร้างรูปภาพ A4'+(L?' แนวนอน':'')+'...');
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>html2canvas(el,{scale:2.5,backgroundColor:'#ffffff',useCORS:true,windowWidth:1000,
+const D=pgDims(),PL=D.pw,PH=D.ph,SZ=PG.size+(PG.o=='l'?' แนวนอน':' แนวตั้ง');
+const run=()=>{toast('กำลังสร้างรูปภาพ '+SZ+'...');
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>html2canvas(el,{scale:2.5,backgroundColor:'#ffffff',useCORS:true,windowWidth:Math.max(1000,PL+40),
 ignoreElements:e=>e.classList&&e.classList.contains('no-print'),
-onclone:d=>{const p=d.querySelector('#pvb .paper');p.style.width=(L?1123:794)+'px';p.style.maxWidth='none';p.style.minHeight=(L?794:1123)+'px';p.style.boxShadow='none';p.style.margin='0';const w=p.querySelector('.pw');if(w)w.style.overflow='visible'}}))
-.then(c=>{const W=c.width,H=Math.round(W*(L?210/297:297/210)),n=c.height<=H+12?1:Math.ceil(c.height/H),base=CUR.replace(/[^\w.\-ก-๙]+/g,'_');
+onclone:d=>{const p=d.querySelector('#pvb .paper');p.style.width=PL+'px';p.style.maxWidth='none';p.style.minHeight=PH+'px';p.style.boxShadow='none';p.style.margin='0';const w=p.querySelector('.pw');if(w)w.style.overflow='visible'}}))
+.then(c=>{const W=c.width,H=Math.round(W*PH/PL),n=c.height<=H+12?1:Math.ceil(c.height/H),base=CUR.replace(/[^\w.\-ก-๙]+/g,'_');
 for(let i=0;i<n;i++){const pc=document.createElement('canvas');pc.width=W;pc.height=H;const x=pc.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.drawImage(c,0,i*H,W,Math.min(H,c.height-i*H),0,0,W,Math.min(H,c.height-i*H));
 setTimeout(()=>pc.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=base+(n>1?'_หน้า'+(i+1):'')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},'image/png'),i*500)}
-toast(n>1?'บันทึกรูปภาพ A4 '+n+' หน้าแล้ว':'บันทึกรูปภาพ A4 แล้ว')})
+toast(n>1?'บันทึกรูปภาพ '+PG.size+' '+n+' หน้าแล้ว':'บันทึกรูปภาพ '+PG.size+' แล้ว')})
 .catch(()=>toast('สร้างรูปภาพไม่สำเร็จ ลองใหม่อีกครั้ง'))};
 if(window.html2canvas){run();return}
 const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=run;sc.onerror=()=>toast('โหลดตัวช่วยสร้างรูปไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ต');document.head.appendChild(sc)}
-function setPage(land){let e=document.getElementById('pgs');if(!e){e=document.createElement('style');e.id='pgs';document.body.appendChild(e)}e.textContent='@page{size:A4 '+(land?'landscape':'portrait')+';margin:12mm}'}
+const PS={A3:[297,420],A4:[210,297],A5:[148,210],B5:[176,250],Letter:[216,279],Legal:[216,356]};
+let PG={size:'A4',o:'p'};try{const z=localStorage.getItem('pg_size');if(z&&PS[z])PG.size=z}catch(e){}
+function pgDims(){let [w,h]=PS[PG.size];if(PG.o=='l')[w,h]=[h,w];return{w:w,h:h,pw:Math.round(w*96/25.4),ph:Math.round(h*96/25.4)}}
+function applyPg(){const d=pgDims();let e=document.getElementById('pgs');if(!e){e=document.createElement('style');e.id='pgs';document.body.appendChild(e)}
+e.textContent='@page{size:'+d.w+'mm '+d.h+'mm;margin:10mm}';const b=document.getElementById('pvb');if(b){b.style.setProperty('--pw',d.pw+'px');b.style.setProperty('--ph',d.ph+'px');b.classList.toggle('lnd',PG.o=='l')}
+const a=document.getElementById('pgSz'),c=document.getElementById('pgOr');if(a)a.value=PG.size;if(c)c.value=PG.o}
+function setPg(){PG.size=$('#pgSz').value;PG.o=$('#pgOr').value;try{localStorage.setItem('pg_size',PG.size)}catch(e){}applyPg()}
+function setPage(land){PG.o=land?'l':'p';applyPg()}
 function closePv(){$('#pv').classList.remove('on')}
 
 /* ===== สร้างข้อความ: ทำรายการค่าใช้จ่าย / เสนอเบี้ยประกัน ===== */
