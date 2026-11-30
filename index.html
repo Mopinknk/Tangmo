@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>พื้นที่ทำงานส่วนตัว</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--p:#c4587f;--pd:#a8436a;--pl:#fbeef3;--pm:#f4c9d8;--b:#3f8fc6;--bl:#eaf4fb;--t:#2d3040;--m:#737789;--l:#e8e1e5;--ff:'Sarabun','Noto Sans Thai',system-ui,sans-serif;--fs:'Noto Serif Thai','Sarabun',serif}
 *{box-sizing:border-box}
@@ -71,7 +71,7 @@ table.it{width:100%;border-collapse:collapse}table.it td,table.it th{padding:4px
 #pv{position:fixed;inset:0;background:rgba(45,48,64,.55);display:none;overflow:auto;padding:16px;z-index:30}#pv.on{display:block}
 .pvt{max-width:800px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
 .hd{font-weight:600;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--l)}
-.paper{background:#fff;color:#000;max-width:820px;margin:0 auto;padding:36px 44px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:'Sarabun','TH Sarabun New',serif;font-size:15.5px;line-height:1.5}
+.paper{background:#fff;color:var(--dc,#000);font-weight:var(--dw,400);width:794px;max-width:100%;min-height:1123px;margin:0 auto;padding:36px 44px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:'Sarabun','TH Sarabun New',serif;font-size:15.5px;line-height:1.5}
 .pw{overflow-x:auto}
 .ph{display:flex;align-items:center;gap:22px;border-bottom:3px solid #000;padding-bottom:12px}
 .ph img{height:96px;width:auto;max-width:200px;object-fit:contain}.ph .cn{font-size:19px;display:block;margin-bottom:4px}
@@ -95,12 +95,14 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 #nav{top:auto;bottom:0;left:0;right:0;width:auto;flex-direction:row;border-right:0;border-top:1px solid var(--l);padding:4px;justify-content:space-around;gap:0}
 #nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;border-left:0;border-top:3px solid transparent;border-radius:0}
 #nav button.on{border-top-color:var(--p)}
-.two,.cols,.stats{grid-template-columns:1fr}.paper{padding:18px 14px}.inf{grid-template-columns:1fr}.ph{flex-wrap:wrap}.sg{min-width:0;width:100%}.cal .d{min-height:44px;padding:3px 4px}
+.two,.cols,.stats{grid-template-columns:1fr}.paper{padding:18px 14px;min-height:0}.inf{grid-template-columns:1fr}.ph{flex-wrap:wrap}.sg{min-width:0;width:100%}.cal .d{min-height:44px;padding:3px 4px}
 }
 @page{size:A4;margin:12mm}
-@media print{body{background:#fff}header,main,#nav,#md,#toast,.pvt{display:none!important}#pv{position:static;display:block;background:none;padding:0;overflow:visible}.paper{box-shadow:none;max-width:none;margin:0;padding:10px}.no-print{display:none!important}}
+@media print{body{background:#fff}header,main,#nav,#md,#toast,.pvt{display:none!important}#pv{position:static;display:block;background:none;padding:0;overflow:visible}.paper{box-shadow:none;max-width:none;width:auto;min-height:0;margin:0;padding:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}}
 .mg{max-width:760px}
 #nav button{position:relative}
+.paper .dt th,.paper h1,.paper b,.paper strong,.paper .dt .tl,.paper .dt .tv,.paper .ivt th,.paper .ivt .lb,.paper .ivt tr.sm td{font-weight:var(--db,700)}
+.pvt{flex-wrap:wrap;align-items:center}.pvt label{color:#fff;font-size:13px}.pvt select{width:auto;padding:6px 8px;background:#fff}
 .bd{background:#d94b4b;color:#fff;border-radius:10px;font-size:11px;font-weight:600;padding:0 6px;margin-left:auto;line-height:17px}
 @media(max-width:760px){.bd{position:absolute;top:1px;left:54%;margin:0}}
 .mgtabs{display:flex;gap:8px;margin-bottom:16px;background:var(--pl);padding:5px;border-radius:10px}
@@ -151,7 +153,7 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 <main id="main"></main>
 
 <div id="md"><div class="mbox"><div class="mh"><h3 id="mt"></h3><button class="x" onclick="closeM()">×</button></div><div id="mb"></div><div class="mf"><button class="btn g" onclick="closeM()">ยกเลิก</button><button class="btn" id="mok" onclick="okM()">บันทึก</button></div></div></div>
-<div id="pv"><div class="pvt"><button class="btn" onclick="window.print()">พิมพ์ / บันทึก PDF</button><button class="btn o" onclick="saveImg()">บันทึกเป็นรูปภาพ (PNG)</button><button class="btn o" onclick="closePv()">ปิด</button></div><div id="pvb"></div></div>
+<div id="pv"><div class="pvt"><label>สีตัวอักษร</label><select id="dsc" onchange="setDS()"><option value="#000000">ดำสนิท</option><option value="#222222">ดำนุ่ม</option><option value="#3d4152">เทาเข้ม</option><option value="#5b6070">เทา</option></select><label>น้ำหนักตัวอักษร</label><select id="dsw" onchange="setDS()"><option value="300">บาง</option><option value="400">ปกติ</option><option value="500">หนา</option><option value="600">หนามาก</option></select><label>ตัวหนา (หัวข้อ/ยอด)</label><select id="dsb" onchange="setDS()"><option value="500">ปานกลาง</option><option value="600">หนา</option><option value="700">หนามาก</option><option value="800">หนาที่สุด</option></select><button class="btn" onclick="window.print()">พิมพ์ / บันทึก PDF</button><button class="btn o" onclick="saveImg()">บันทึกเป็นรูปภาพ (PNG)</button><button class="btn o" onclick="closePv()">ปิด</button></div><div id="pvb"></div></div>
 <div id="toast"></div>
 <div id="lg"><div class="lb"><h3>เข้าสู่ระบบ</h3><p>ใช้อีเมลและรหัสผ่านบัญชี Supabase ของคุณ</p><label class="f">อีเมล</label><input id="lge" type="email" autocomplete="username"><label class="f">รหัสผ่าน</label><input id="lgp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><div id="lgm"></div><button class="btn" id="lgb" style="width:100%;justify-content:center" onclick="doLogin()">เข้าสู่ระบบ</button></div></div>
 
@@ -388,13 +390,20 @@ $('#pvb').innerHTML='<div class="paper"><div class="pw">'+
 '<div class="bt"><div class="py">'+pay+'</div><div class="sg"><b>'+(q?'ผู้จัดทำใบเสนอราคา':'ผู้จัดทำเอกสาร')+' :</b><span class="dot">'+esc(d.prep)+'</span><b>ผู้อนุมัติขาย :</b><span class="dot sgi">'+(co.sig?'<img src="'+co.sig+'">':'')+'</span><span></span><span class="an">'+esc(co.appr)+'</span></div></div>'+
 (d.rate>0?'<div class="com no-print"><b>ค่าคอมมิชชัน (ใช้ภายใน ไม่แสดงตอนพิมพ์)</b><br>ตัวแทน: '+esc(d.agent||'-')+' · อัตรา '+d.rate+'% ของยอดก่อน VAT ('+money(c.af)+') = <b>฿'+money(c.com)+'</b></div>':'')+'</div></div>';
 $('#pv').classList.add('on')}
+let DS={c:'#000000',w:'400',b:'700'};try{Object.assign(DS,JSON.parse(localStorage.getItem('doc_style')||'{}'))}catch(e){}
+function applyDS(){const r=document.documentElement.style;r.setProperty('--dc',DS.c);r.setProperty('--dw',DS.w);r.setProperty('--db',DS.b);[['dsc','c'],['dsw','w'],['dsb','b']].forEach(x=>{const e=document.getElementById(x[0]);if(e)e.value=DS[x[1]]})}
+function setDS(){DS={c:$('#dsc').value,w:$('#dsw').value,b:$('#dsb').value};try{localStorage.setItem('doc_style',JSON.stringify(DS))}catch(e){}applyDS()}
+applyDS();
 function saveImg(){
 const el=document.querySelector('#pvb .paper');if(!el){toast('ไม่พบเอกสารที่จะบันทึก');return}
-const run=()=>{toast('กำลังสร้างรูปภาพ...');
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,windowWidth:1000,
+const run=()=>{toast('กำลังสร้างรูปภาพ A4...');
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>html2canvas(el,{scale:2.5,backgroundColor:'#ffffff',useCORS:true,windowWidth:1000,
 ignoreElements:e=>e.classList&&e.classList.contains('no-print'),
-onclone:d=>{const p=d.querySelector('#pvb .paper');p.style.width='820px';p.style.maxWidth='none';p.style.boxShadow='none';const w=p.querySelector('.pw');if(w)w.style.overflow='visible'}}))
-.then(c=>c.toBlob(b=>{if(!b){toast('สร้างรูปภาพไม่สำเร็จ');return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=CUR.replace(/[^\w.\-ก-๙]+/g,'_')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('บันทึกรูปภาพแล้ว')},'image/png'))
+onclone:d=>{const p=d.querySelector('#pvb .paper');p.style.width='794px';p.style.maxWidth='none';p.style.minHeight='1123px';p.style.boxShadow='none';p.style.margin='0';const w=p.querySelector('.pw');if(w)w.style.overflow='visible'}}))
+.then(c=>{const W=c.width,H=Math.round(W*297/210),n=c.height<=H+12?1:Math.ceil(c.height/H),base=CUR.replace(/[^\w.\-ก-๙]+/g,'_');
+for(let i=0;i<n;i++){const pc=document.createElement('canvas');pc.width=W;pc.height=H;const x=pc.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.drawImage(c,0,i*H,W,Math.min(H,c.height-i*H),0,0,W,Math.min(H,c.height-i*H));
+setTimeout(()=>pc.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=base+(n>1?'_หน้า'+(i+1):'')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},'image/png'),i*500)}
+toast(n>1?'บันทึกรูปภาพ A4 '+n+' หน้าแล้ว':'บันทึกรูปภาพ A4 แล้ว')})
 .catch(()=>toast('สร้างรูปภาพไม่สำเร็จ ลองใหม่อีกครั้ง'))};
 if(window.html2canvas){run();return}
 const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=run;sc.onerror=()=>toast('โหลดตัวช่วยสร้างรูปไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ต');document.head.appendChild(sc)}
