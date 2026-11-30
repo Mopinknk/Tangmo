@@ -103,8 +103,8 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 #nav button{position:relative}
 .paper.land{width:1123px;min-height:794px;padding:22px 32px}
 .paper.land .iv h1{margin:0 0 8px;font-size:19px}
-.ivh{display:flex;gap:34px;flex-wrap:wrap}.paper.land .ivh b{width:auto}.paper.land .ivh div{line-height:1.6}
-.ivc{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start}
+.ivh{display:block}
+.ivc{display:block}.ivt{table-layout:fixed;font-size:12.5px}.ivt th,.ivt td{padding:4px 7px;overflow-wrap:anywhere}.ivt tr.sm td,.ivt th.h{font-size:13px}.ivt .nt{font-size:12px}
 .paper.land .ivt{font-size:12.5px;margin-bottom:8px}.paper.land .ivt th,.paper.land .ivt td{padding:2px 6px}.paper.land .ivt th.h{font-size:14px;padding:4px}
 .ivt th.w1{width:36px}.ivt th.w4{width:50px}.ivt th.w5{width:84px}
 .paper.land .ivs{margin:4px 0 10px}.paper.land .ivg .sgl{height:44px}.paper.land .ivb .pq img{width:96px;height:96px}
@@ -361,15 +361,15 @@ b+=tr('คอมมิชชั่นสุทธิ','คอมมิชชั�
 if(v.pOn)b+=tr('ค่าพรบ','คิดหลักการเดียวกับประกัน',pc(v.pr),m(r.pb),'ยอดหักค่าคอม');
 if(v.wOn)b+=tr('หัก ณ ที่จ่ายเบี้ยประกัน','หัก ภาษี ณ ที่จ่าย',pc(v.wr),m(r.w1),'');
 b+=tr('คงเหลือชำระเบี้ยประกัน','เบี้ยประกันรวม - คอมมิชชั่นสุทธิ','-',m(r.fin),'','sm');
-setPage(true);$('#pvb').innerHTML=`<div class="paper land"><div class="pw iv"><h1><u>ใบแจ้งหนี้ / สรุปยอดชำระเบี้ยประกัน</u></h1>
+setPage(false);$('#pvb').innerHTML=`<div class="paper"><div class="pw iv"><h1><u>ใบแจ้งหนี้ / สรุปยอดชำระเบี้ยประกัน</u></h1>
 <div class="ivh">${h('เลขที่ใบแจ้งหนี้',esc(d.no))}${h('วันที่ออกเอกสาร',tdate(d.date))}${h('วันครบกำหนดชำระ',v.due?tdate(v.due):'')}</div>
-<div class="ivc"><div><table class="ivt"><tr><th class="h" colspan="4">ข้อมูลลูกค้า / รายละเอียดกรมธรรม์</th></tr>
+<div class="ivc"><div><table class="ivt"><colgroup><col style="width:20%"><col style="width:34%"><col style="width:18%"><col style="width:28%"></colgroup><tr><th class="h" colspan="4">ข้อมูลลูกค้า / รายละเอียดกรมธรรม์</th></tr>
 <tr><td class="lb">ชื่อลูกค้า/ผู้เอาประกัน</td><td>${esc(d.cname)}</td><td class="lb">กรมธรรม์เลขที่</td><td>${esc(v.pol)}</td></tr>
 <tr><td class="lb">ที่อยู่</td><td>${esc(d.caddr)}</td><td class="lb">สถานที่ตั้ง</td><td>${esc(v.loc)}</td></tr>
 <tr><td class="lb">บริษัทประกัน</td><td>${esc(v.co)}</td><td class="lb">ประเภทประกัน</td><td>${esc(v.type)}</td></tr>
 <tr><td class="lb">ตัวแทน</td><td>${esc(v.agent)}</td><td class="lb">จำนวนเงินเอาประกัน</td><td>${nm(v.sum)?fn(v.sum):esc(v.sum)}</td></tr></table>
-<table class="ivt"><tr><th class="h" colspan="6">รายละเอียดเบี้ยประกัน</th></tr>${head.replace('<thead>','').replace('</thead>','')}${a}</table></div><div>
-<table class="ivt"><tr><th class="h" colspan="6">ตารางวิธีคำนวณ</th></tr>${head.replace('<thead>','').replace('</thead>','')}${b}</table></div></div>
+<table class="ivt"><colgroup><col style="width:7%"><col style="width:21%"><col style="width:25%"><col style="width:8%"><col style="width:14%"><col style="width:25%"></colgroup><tr><th class="h" colspan="6">รายละเอียดเบี้ยประกัน</th></tr>${head.replace('<thead>','').replace('</thead>','')}${a}</table></div><div>
+<table class="ivt"><colgroup><col style="width:7%"><col style="width:21%"><col style="width:25%"><col style="width:8%"><col style="width:14%"><col style="width:25%"></colgroup><tr><th class="h" colspan="6">ตารางวิธีคำนวณ</th></tr>${head.replace('<thead>','').replace('</thead>','')}${b}</table></div></div>
 <div class="ivs"><b>จำนวนเงินรวมทั้งสิ้น</b><b>${bahtText(r.fin)}</b></div>
 <div class="ivb"><div><u>รายละเอียดการชำระเงิน</u><div class="pq">${co.qr?'<img src="'+co.qr+'">':''}<div><div><b>ชื่อบัญชี : ${esc(co.accname)}</b></div><div><b>เลขบัญชี : ${esc(co.bank)} ${esc(co.accno)}</b></div></div></div></div>
 <div class="ivg"><div class="sgl">${co.sig?'<img src="'+co.sig+'">':''}</div><div>ผู้อนุมัติ</div><div>${esc(co.appr)}</div></div></div></div></div>`;
