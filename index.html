@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>พื้นที่ทำงานส่วนตัว</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
+<script>
+const TC={pink:['#c4587f','#a8436a','#fbeef3','#f4c9d8'],blue:['#3f8fc6','#2c78ad','#eaf4fb','#bcdcf0'],green:['#3f9a6b','#2f7d54','#eaf6ef','#c5e4d1'],purple:['#8a63c7','#6f4aab','#f3edfb','#dacbf0'],orange:['#e0822f','#c06a1e','#fdf1e5','#f6d3b0'],teal:['#2f9aa0','#237a80','#e6f5f6','#bde0e3']};
+let TH={m:'light',c:'pink'};try{const z=JSON.parse(localStorage.getItem('ui_theme')||'null');if(z&&TC[z.c])TH.c=z.c;if(z&&['light','dark','auto'].includes(z.m))TH.m=z.m}catch(e){}
+function applyTheme(){const dk=TH.m=='dark'||(TH.m=='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement,c=TC[TH.c];
+r.dataset.m=dk?'dark':'light';['--p','--pd','--pl','--pm'].forEach((k,i)=>r.style.setProperty(k,c[i]));if(dk){r.style.removeProperty('--pl');r.style.removeProperty('--pm')}}
+applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(TH.m=='auto')applyTheme()})}catch(e){}
+</script>
 <style>
 :root{--p:#c4587f;--pd:#a8436a;--pl:#fbeef3;--pm:#f4c9d8;--b:#3f8fc6;--bl:#eaf4fb;--t:#2d3040;--m:#737789;--l:#e8e1e5;--ff:'Sarabun','Noto Sans Thai',system-ui,sans-serif;--fs:'Noto Serif Thai','Sarabun',serif}
 *{box-sizing:border-box}
@@ -155,12 +162,25 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 .vbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}.vnote{color:var(--m);font-size:13px}
 .vfx{position:fixed;z-index:80;pointer-events:none;overflow:hidden}.vfx.vpaper{overflow:hidden}.vstrip{position:absolute;top:0;bottom:0;overflow:hidden;will-change:transform,opacity}.vstrip>.vpaper{position:absolute;top:0;left:0;height:100%;border-radius:0;box-shadow:none}
 .vem{position:fixed;z-index:81;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+
+:root{--bg:#fff;--bg2:#fdfafb}
+html[data-m=dark]{--bg:#16171e;--bg2:#1d1f28;--t:#e8e9ef;--m:#a0a4b8;--l:#303444;--pl:color-mix(in srgb,var(--p) 20%,var(--bg));--pm:color-mix(in srgb,var(--p) 38%,var(--bg));--bl:#1c2a37;--pd:color-mix(in srgb,var(--p) 62%,#fff);color-scheme:dark}
+html[data-m=dark] body,html[data-m=dark] header,html[data-m=dark] #nav,html[data-m=dark] .mbox,html[data-m=dark] .cal .d,html[data-m=dark] .chip,html[data-m=dark] .mgs,html[data-m=dark] #lg .lb,html[data-m=dark] .mgtabs button.on,html[data-m=dark] .mgt i,html[data-m=dark] .mgt:hover{background:var(--bg)}
+html[data-m=dark] input,html[data-m=dark] select,html[data-m=dark] textarea{background:var(--bg2);border-color:var(--l);color:var(--t)}
+html[data-m=dark] .btn.o{background:var(--bg2);color:#8cc6ea;border-color:#34506a}html[data-m=dark] .btn.o:hover{background:var(--bl)}
+html[data-m=dark] #nav button:hover{color:#8cc6ea}
+html[data-m=dark] .row:hover{background:var(--bg2)}html[data-m=dark] .empty{border-color:var(--l)}
+html[data-m=dark] .tag{color:#8cc6ea}html[data-m=dark] .tag.QT{color:var(--pd)}html[data-m=dark] .tag.paid{background:#1d3a2b;color:#8fd6ac}html[data-m=dark] .tag.draft{background:#2a2c38;color:var(--m)}html[data-m=dark] .tag.sent{background:#3a3318;color:#e6c76a}
+html[data-m=dark] #md{background:rgba(0,0,0,.6)}html[data-m=dark] .sw i{border-color:var(--bg)}
+html[data-m=dark] .paper{--t:#2d3040;--m:#737789;--l:#e8e1e5;--bg:#fff;--bg2:#fff}
+html[data-m=dark] .paper input,html[data-m=dark] .paper select,html[data-m=dark] .paper textarea{background:#fff;color:#2d3040}
+@media print{html[data-m=dark] body{background:#fff!important}}
 </style>
 </head>
 <body>
 <header>
 <div class="brand" id="brand"></div>
-<div style="display:flex;align-items:center;gap:10px"><span id="cs"></span><button class="btn o s" onclick="bkModal()">สำรองข้อมูล</button><button class="btn o s" onclick="coModal()"><span id="gi"></span>ตั้งค่าร้าน</button><button class="btn g s" id="lo" style="display:none" onclick="cloudOut()">ออกจากระบบ</button></div>
+<div style="display:flex;align-items:center;gap:10px"><span id="cs"></span><button class="btn o s" onclick="themeModal()">ธีม</button><button class="btn o s" onclick="bkModal()">สำรองข้อมูล</button><button class="btn o s" onclick="coModal()"><span id="gi"></span>ตั้งค่าร้าน</button><button class="btn g s" id="lo" style="display:none" onclick="cloudOut()">ออกจากระบบ</button></div>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -270,6 +290,11 @@ scorch.style.top=Math.max(-70,L-70)+'px';fire.style.top=(L-26)+'px';
 for(let i=0;i<3;i++)ember(L+(Math.random()-.5)*20);
 if(p<1)requestAnimationFrame(frame);else{box.style.transition='opacity .35s';box.style.opacity='0';setTimeout(()=>{box.remove();ventEnd(o.p,'เผาทิ้งแล้ว ไม่มีอะไรถูกเก็บไว้')},380)}}
 requestAnimationFrame(frame)}
+
+
+/* ธีมสีและโหมดมืด (เก็บเฉพาะค่าธีมในเบราว์เซอร์นี้) */
+function setTheme(){TH.m=$('#tm').value;const r=document.querySelector('input[name=tc]:checked');if(r)TH.c=r.value;try{localStorage.setItem('ui_theme',JSON.stringify(TH))}catch(e){}applyTheme()}
+function themeModal(){modal('ธีมและโหมดสี','<label class="f">โหมด</label><select id="tm" onchange="setTheme()"><option value="light">สว่าง</option><option value="dark">มืด</option><option value="auto">ตามระบบของเครื่อง</option></select><label class="f">สีหลักของเว็บ</label><div class="sws">'+Object.keys(TC).map(k=>'<label class="sw" title="'+k+'"><input type="radio" name="tc" value="'+k+'" '+(k==TH.c?'checked':'')+' onchange="setTheme()"><i style="background:'+TC[k][0]+'"></i></label>').join('')+'</div><p class="vnote" style="margin-top:14px;color:var(--m);font-size:13px">เอกสารที่พิมพ์หรือบันทึกเป็นรูปจะเป็นพื้นขาวตามเดิมเสมอ ไม่เปลี่ยนตามธีม</p>',()=>{},'เสร็จสิ้น');$('#tm').value=TH.m}
 
 /* company settings */
 function coModal(){const c=D.co,I=(id,l,v)=>'<label class="f">'+l+'</label><input id="'+id+'" value="'+esc(v)+'">';
