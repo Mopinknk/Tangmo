@@ -100,6 +100,9 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 @page{size:A4;margin:12mm}
 @media print{body{background:#fff}header,main,#nav,#md,#toast,.pvt{display:none!important}#pv{position:static;display:block;background:none;padding:0;overflow:visible}.paper{box-shadow:none;max-width:none;margin:0;padding:10px}.no-print{display:none!important}}
 .mg{max-width:760px}
+#nav button{position:relative}
+.bd{background:#d94b4b;color:#fff;border-radius:10px;font-size:11px;font-weight:600;padding:0 6px;margin-left:auto;line-height:17px}
+@media(max-width:760px){.bd{position:absolute;top:1px;left:54%;margin:0}}
 .mgtabs{display:flex;gap:8px;margin-bottom:16px;background:var(--pl);padding:5px;border-radius:10px}
 .mgtabs button{flex:1;border:0;background:none;padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:500;color:var(--m)}
 .mgtabs button.on{background:#fff;color:var(--pd);box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -142,7 +145,7 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 <body>
 <header>
 <div class="brand" id="brand"></div>
-<div style="display:flex;align-items:center;gap:10px"><span id="cs"></span><button class="btn o s" onclick="coModal()"><span id="gi"></span>ตั้งค่าร้าน</button><button class="btn g s" id="lo" style="display:none" onclick="cloudOut()">ออกจากระบบ</button></div>
+<div style="display:flex;align-items:center;gap:10px"><span id="cs"></span><button class="btn o s" onclick="bkModal()">สำรองข้อมูล</button><button class="btn o s" onclick="coModal()"><span id="gi"></span>ตั้งค่าร้าน</button><button class="btn g s" id="lo" style="display:none" onclick="cloudOut()">ออกจากระบบ</button></div>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -185,9 +188,10 @@ ev:[
 {id:'e4',date:addD(t,5),time:'',title:'ครบกำหนดชำระเงิน',note:'โทรเตือนล่วงหน้า',color:'yellow'}],
 notes:[
 {id:'n1',t:'โทรเตือนลูกค้าชำระเงิน',c:'pink'},{id:'n2',t:'สั่งกระดาษ A4 และซองจดหมาย',c:'blue'},
-{id:'n3',t:'ไอเดียโปรโมชันเดือนหน้า',c:'yellow'},{id:'n4',t:'สรุปยอดค่าคอมมิชชันให้ตัวแทน',c:'mint'},{id:'n5',t:'นัดหมายลูกค้าวันศุกร์',c:'lilac'}]}}
+{id:'n3',t:'ไอเดียโปรโมชันเดือนหน้า',c:'yellow'},{id:'n4',t:'สรุปยอดค่าคอมมิชชันให้ตัวแทน',c:'mint'},{id:'n5',t:'นัดหมายลูกค้าวันศุกร์',c:'lilac'}],ren:[]}}
 try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!D||!D.cust)D=seed();
+if(!D.ren)D.ren=[];
 function save(){try{localStorage.setItem(K,JSON.stringify(D));if(typeof cloudQueue=='function')cloudQueue();return true}catch(e){toast('พื้นที่เก็บข้อมูลเต็ม ลองใช้รูปที่เล็กลง');return false}}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2300)}
 
@@ -209,15 +213,15 @@ function choose(k){const o={qr:[700,.92],sig:[500,.85],logo:[500,.82]}[k]||[500,
 function clrImg(k){IM[k]='';$('#ip_'+k).classList.add('hid');$('#is_'+k).textContent='ลบรูปแล้ว'}
 
 /* nav */
-const IC={doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',cus:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3.2 3.2 0 010 6M18 14c2 .6 3.5 2.5 3.5 5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/>',note:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const IC={doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',cus:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3.2 3.2 0 010 6M18 14c2 .6 3.5 2.5 3.5 5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/>',note:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>',bell:'<path d="M6 17v-6a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 const ico=k=>'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
-const TABS=[['doc','doc','เอกสาร'],['msg','msg','ข้อความ'],['cus','cus','ลูกค้า'],['cal','cal','ปฏิทิน'],['note','note','โพสต์อิท']];
+const TABS=[['doc','doc','เอกสาร'],['msg','msg','ข้อความ'],['ren','bell','ต่ออายุ'],['cus','cus','ลูกค้า'],['cal','cal','ปฏิทิน'],['note','note','โพสต์อิท']];
 let tab='doc';const V={};
 function go(t){tab=t;render()}
 function render(){
 $('#brand').innerHTML=(D.co.logo?'<img src="'+D.co.logo+'">':'<b>'+esc(D.co.name.trim().charAt(0))+'</b>')+'<span>'+esc(D.co.name)+'</span>';
 $('#gi').innerHTML=ico('gear');
-$('#nav').innerHTML=TABS.map(t=>'<button class="'+(t[0]==tab?'on':'')+'" onclick="go(\''+t[0]+'\')">'+ico(t[1])+'<span>'+t[2]+'</span></button>').join('');
+$('#nav').innerHTML=TABS.map(t=>'<button class="'+(t[0]==tab?'on':'')+'" onclick="go(\''+t[0]+'\')">'+ico(t[1])+'<span>'+t[2]+'</span>'+(t[0]=='ren'&&renN()?'<b class="bd">'+renN()+'</b>':'')+'</button>').join('');
 V[tab]()}
 
 /* company settings */
@@ -246,7 +250,7 @@ function dl(){
 const un=D.docs.filter(d=>d.type=='INV'&&d.status!='paid').reduce((s,d)=>s+calc(d).tot,0),cm=D.docs.reduce((s,d)=>s+calc(d).com,0);
 $('#stt').innerHTML='<div class="st"><small>เอกสารทั้งหมด</small><div>'+D.docs.length+' ฉบับ</div></div><div class="st"><small>ใบแจ้งหนี้ค้างชำระ</small><div>฿'+money(un)+'</div></div><div class="st"><small>ค่าคอมมิชชันรวม</small><div>฿'+money(cm)+'</div></div>';
 const q=fq.toLowerCase(),L=D.docs.filter(d=>(ft=='ALL'||d.type==ft)&&(d.no+' '+d.cname).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.no.localeCompare(a.no));
-$('#dl').innerHTML=L.length?L.map(d=>'<div class="row"><div class="grow"><span class="tag '+d.type+'">'+DT[d.type]+'</span><span class="no">'+esc(d.no)+'</span><br><small>'+esc(d.cname)+' · '+tdate(d.date)+'</small></div><span class="tag '+d.status+'">'+ST[d.status]+'</span><b>฿'+money(calc(d).tot)+'</b><div><button class="btn o s" onclick="viewDoc(\''+d.id+'\')">ดู</button> <button class="btn g s" onclick="editDoc(\''+d.id+'\')">แก้ไข</button> <button class="btn g s" onclick="dupDoc(\''+d.id+'\')">คัดลอก</button> <button class="btn g s" onclick="delDoc(\''+d.id+'\')">ลบ</button></div></div>').join(''):'<div class="empty">ยังไม่มีเอกสารที่ตรงกับการค้นหา กด “+ สร้างเอกสาร” เพื่อเริ่มต้น</div>'}
+$('#dl').innerHTML=L.length?L.map(d=>'<div class="row"><div class="grow"><span class="tag '+d.type+'">'+DT[d.type]+'</span><span class="no">'+esc(d.no)+'</span><br><small>'+esc(d.cname)+' · '+tdate(d.date)+'</small></div><span class="tag '+d.status+'">'+ST[d.status]+'</span><b>฿'+money(calc(d).tot)+'</b><div><button class="btn o s" onclick="viewDoc(\''+d.id+'\')">ดู</button> '+(d.type!='INV'?'<button class="btn g s" onclick="convModal(\''+d.id+'\')">แปลง</button> ':'')+'<button class="btn g s" onclick="editDoc(\''+d.id+'\')">แก้ไข</button> <button class="btn g s" onclick="dupDoc(\''+d.id+'\')">คัดลอก</button> <button class="btn g s" onclick="delDoc(\''+d.id+'\')">ลบ</button></div></div>').join(''):'<div class="empty">ยังไม่มีเอกสารที่ตรงกับการค้นหา กด “+ สร้างเอกสาร” เพื่อเริ่มต้น</div>'}
 function sug(t){const d=new Date(),y=String((d.getFullYear()+543)%100).padStart(2,'0'),m=String(d.getMonth()+1).padStart(2,'0'),n=(D.seq[t]||0)+1;return t=='BL'?'BPS'+y+'-'+n:t=='INV'?'BPT'+y+m+'-'+n:t+y+m+'-'+n}
 let ED,LS='';
 function onType(){if($('#dty').value=='INV'&&!D.docs.find(x=>x.id==ED.id)){const cid=ED.cid;closeM();editInv(null,cid);return}const f=$('#dno');if(f.value==LS)f.value=LS=sug($('#dty').value)}
@@ -297,9 +301,10 @@ const num=s=>{s=s.replace(/^0+/,'')||'0';if(s=='0')return'ศูนย์';const
 const a=n.toFixed(2).split('.');return num(a[0])+'บาท'+(a[1]=='00'?'ถ้วน':num(a[1])+'สตางค์')}
 let EI;
 function iFill(id){const c=D.cust.find(x=>x.id==id);if(c){$('#iN').value=c.name;$('#iA').value=c.addr||''}}
-function editInv(id,cid){const o=D.docs.find(x=>x.id==id);
+function editInv(id,cid,pre){CONVSRC=(pre&&pre.src)||'';const o=D.docs.find(x=>x.id==id);
 EI=o?JSON.parse(JSON.stringify(o)):{id:uid(),type:'INV',no:'',date:today(),cid:cid||'',cname:'',caddr:'',ctel:'',cmob:'',ctax:'',items:[],disc:0,vat:false,rate:0,agent:'',note:'',status:'draft',term:'',dur:'',prep:D.co.prep,inv:invN()};
 if(!o&&cid){const c=D.cust.find(x=>x.id==cid);if(c)Object.assign(EI,{cname:c.name,caddr:c.addr||''})}
+if(!o&&pre){Object.assign(EI,pre.top||{});Object.assign(EI.inv,pre.inv||{})}
 const v=EI.inv,no=o?o.no:sug('INV');
 const F=(i,l,x,a)=>`<div><label class="f">${l}</label><input id="${i}" value="${esc(x)}" ${a||''} oninput="iu()"></div>`;
 const N=(i,l,x,ph)=>F(i,l,x,'inputmode="decimal" placeholder="'+(ph||'')+'"');
@@ -331,6 +336,7 @@ if(D.docs.some(x=>x.no==no&&x.id!=EI.id)){toast('เลขที่เอกส�
 Object.assign(EI,{type:'INV',no:no,status:$('#iSt').value,date:$('#iD').value||today(),cid:$('#iC').value,cname:name,caddr:$('#iA').value,agent:EI.inv.agent,items:[]});
 if(old)D.docs[D.docs.indexOf(old)]=EI;else{D.docs.push(EI);const m=no.match(/-(\d+)$/);if(m)D.seq.INV=Math.max(D.seq.INV||0,+m[1])}
 const cn=EI.inv.co;if(cn&&!getCo().includes(cn))D.insCo.push(cn);
+if(CONVSRC){const s=D.docs.find(x=>x.id==CONVSRC);if(s&&s.status=='draft')s.status='sent';CONVSRC=''}
 save();render();toast('บันทึก '+EI.no+' แล้ว')}
 function viewInv(d){const v=d.inv,r=invCalc(v),co=D.co,m=x=>money(x);let k=0;
 const h=(a,b)=>`<div><b>${a}</b><span>:</span><span>${b}</span></div>`;
@@ -445,7 +451,7 @@ $('#main').innerHTML=h+'</div>'};
 function mSave(){const c=MG.c,n=c.name.trim(),pl=c.plate.trim(),nk=c.nick.trim();if(!n)return;
 let o=D.cust.find(x=>x.name.trim()==n&&(x.plate||'').trim()==pl)||D.cust.find(x=>x.name.trim()==n&&!(x.plate||'').trim());
 if(o){if(pl&&!o.plate)o.plate=pl;if(nk)o.nick=nk}else D.cust.push({id:uid(),name:n,tel:'',mob:'',email:'',addr:'',tax:'',note:'',img:'',plate:pl,nick:nk});save()}
-function done(){V.msg();const e=$('#mgo');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function done(){render();const e=$('#mgo');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function genEx(){const c=MG.c,n=c.name.trim();if(!n){toast('กรุณากรอกชื่อลูกค้า');return}
 const L=[];let tot=0;
 const hd='รายการค่าใช้จ่าย  '+(/^คุณ/.test(n)?n:'คุณ'+n)+(c.plate.trim()?'  '+c.plate.trim():'')+(c.nick.trim()?' ('+c.nick.trim()+')':'');
@@ -456,7 +462,7 @@ const lb=o.t==ITYPE[1]?'ค่าประกัน PA':o.t==ITYPE[2]?'ค่า
 L.push([lb,o.co,nm(o.sum)?'ทุน '+fn(o.sum):'','เบี้ย'+o.rep+' '+fn(o.cur)+' บาท',nm(o.prev)?'(เบี้ยปีที่แล้ว '+fn(o.prev)+' บาท)':'',dtx(o)].filter(Boolean).join(' '))});
 MG.oth.forEach(o=>{if(!nm(o.a))return;tot+=nm(o.a);L.push('ค่า'+(o.n.trim()||'อื่นๆ')+'  '+fn(o.a)+' บาท')});
 if(!L.length){toast('กรุณากรอกค่าใช้จ่ายอย่างน้อย 1 รายการ');return}
-MG.out=hd+'\n'+L.join('\n')+'\nรวม '+fn(tot)+' บาท';mSave();done();toast('สร้างข้อความแล้ว')}
+MG.out=hd+'\n'+L.join('\n')+'\nรวม '+fn(tot)+' บาท';mSave();const nr=renCapture();if(nr)save();done();toast(nr?'สร้างข้อความแล้ว และเพิ่มรายการต่ออายุ '+nr+' รายการ':'สร้างข้อความแล้ว')}
 function genPr(){const c=MG.c,n=c.name.trim();if(!n){toast('กรุณากรอกชื่อลูกค้า');return}
 const B=[];MG.opts.forEach((o,i)=>{if(!o.co&&!nm(o.sum)&&!nm(o.hall)&&!nm(o.gar))return;
 B.push([o.co||'ตัวเลือกที่ '+(i+1),nm(o.sum)?'ทุน '+fn(o.sum)+' บาท':'',nm(o.hall)?'เบี้ยห้าง '+fn(o.hall)+' บาท':'',nm(o.gar)?'เบี้ยอู่ '+fn(o.gar)+' บาท':''].filter(Boolean).join(' '))});
@@ -465,6 +471,90 @@ MG.pout='เสนอเบี้ย ป.'+MG.pc+' '+(/^คุณ/.test(n)?n.rep
 function copyMsg(){const t=$('#mgo');if(!t||!t.value.trim()){toast('ยังไม่มีข้อความให้คัดลอก');return}
 const ok=()=>toast('คัดลอกข้อความแล้ว'),fb=()=>{t.select();try{document.execCommand('copy');ok()}catch(e){toast('คัดลอกไม่ได้ กรุณาลากคลุมแล้วคัดลอกเอง')}};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,fb);else fb()}
+
+/* ===== ต่ออายุ / ครบกำหนด ===== */
+const RK=['พ.ร.บ.','ภาษี','ประกัน ป.1','ประกัน ป.2+','ประกัน ป.3+','ประกัน ป.2','ประกัน ป.3','ประกัน PA','ประกันอัคคีภัย'];
+const dDiff=s=>Math.round((new Date(s+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
+const addY=s=>{const d=new Date(s+'T00:00:00');d.setFullYear(d.getFullYear()+1);return ymd(d)};
+const renN=()=>(D.ren||[]).filter(r=>!r.done&&r.due&&dDiff(r.due)<=30).length;
+const nowIso=()=>new Date().toISOString();
+const sameRen=(r,n,pl,k,due)=>r.cname==n&&(r.plate||'')==pl&&r.kind==k&&r.due==due;
+let rf='soon',rq='';
+function cpy(t){const ok=()=>toast('คัดลอกข้อความแล้ว'),fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('คัดลอกไม่ได้ กรุณาลากคลุมแล้วคัดลอกเอง')}a.remove()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function renCapture(){const c=MG.c,n=c.name.trim(),pl=c.plate.trim();let k=0;
+const cu=D.cust.find(x=>x.name.trim()==n&&(x.plate||'').trim()==pl)||D.cust.find(x=>x.name.trim()==n);
+const add=(kind,co,due,amt)=>{if(!due||D.ren.some(r=>sameRen(r,n,pl,kind,due)))return;D.ren.push({id:uid(),cid:cu?cu.id:'',cname:n,plate:pl,kind:kind,co:co||'',due:due,amt:nm(amt),note:'',done:false,ts:nowIso()});k++};
+if(nm(MG.prb.a))add('พ.ร.บ.','',MG.prb.d3,MG.prb.a);
+if(nm(MG.tax.a))add('ภาษี','',MG.tax.d3,MG.tax.a);
+MG.ins.forEach(o=>{if(!nm(o.cur))return;add(o.t==ITYPE[1]?'ประกัน PA':o.t==ITYPE[2]?'ประกันอัคคีภัย':'ประกัน ป.'+o.cls,o.co,o.d3,o.cur)});
+return k}
+V.ren=()=>{const pend=D.ren.filter(r=>!r.done&&r.due),od=pend.filter(r=>dDiff(r.due)<0).length,soon=pend.filter(r=>dDiff(r.due)>=0&&dDiff(r.due)<=30).length;
+$('#main').innerHTML='<h2>ต่ออายุและครบกำหนด</h2><p class="sub">พ.ร.บ. ภาษี และประกันที่ใกล้ครบกำหนด เพิ่มให้อัตโนมัติเมื่อกด “สร้างบิล” ในหน้าข้อความ (ถ้าใส่วันที่ครบกำหนด)</p>'+
+'<div class="stats"><div class="st"><small>เลยกำหนดแล้ว</small><div style="color:'+(od?'#c0392b':'inherit')+'">'+od+' รายการ</div></div><div class="st"><small>ครบกำหนดใน 30 วัน</small><div>'+soon+' รายการ</div></div><div class="st"><small>รอดำเนินการทั้งหมด</small><div>'+D.ren.filter(r=>!r.done).length+' รายการ</div></div></div>'+
+'<div class="bar"><button class="chip '+(rf=='soon'?'on':'')+'" onclick="rf=\'soon\';V.ren()">ใกล้ครบกำหนด (30 วัน)</button><button class="chip '+(rf=='all'?'on':'')+'" onclick="rf=\'all\';V.ren()">รอดำเนินการทั้งหมด</button><button class="chip '+(rf=='done'?'on':'')+'" onclick="rf=\'done\';V.ren()">เสร็จแล้ว</button><input placeholder="ค้นหาชื่อหรือทะเบียน" value="'+esc(rq)+'" oninput="rq=this.value;rl()"><button class="btn" onclick="editRen()">+ เพิ่มรายการ</button></div><div id="rl"></div>';rl()};
+function rl(){const q=rq.toLowerCase(),L=D.ren.filter(r=>(rf=='done'?r.done:!r.done&&(rf=='all'||(r.due&&dDiff(r.due)<=30)))&&(r.cname+' '+(r.plate||'')+' '+r.kind+' '+(r.co||'')).toLowerCase().includes(q)).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+const none=rf=='done'?'ยังไม่มีรายการที่เสร็จแล้ว':rf=='soon'?'ไม่มีรายการที่ใกล้ครบกำหนดใน 30 วัน':'ไม่มีรายการที่รอดำเนินการ';
+$('#rl').innerHTML=L.length?L.map(r=>{const n=r.due?dDiff(r.due):null,tx=n==null?'':n<0?'เลยมา '+(-n)+' วัน':n==0?'ครบกำหนดวันนี้':'อีก '+n+' วัน',cl=n!=null&&n<0?'#c0392b':n!=null&&n<=7?'#b7791f':'var(--m)';
+return '<div class="row"><div class="grow"><span class="tag '+(r.kind=='ภาษี'?'sent':r.kind=='พ.ร.บ.'?'':'QT')+'">'+esc(r.kind)+'</span><span class="no">'+esc(r.cname)+(r.plate?' · '+esc(r.plate):'')+'</span><br><small>'+(r.co?esc(r.co)+' · ':'')+'ครบกำหนด '+tdate(r.due)+(nm(r.amt)?' · ฿'+money(r.amt):'')+(r.note?' · '+esc(r.note):'')+'</small></div>'+(r.done?'<span class="tag paid">เสร็จแล้ว</span>':'<b style="color:'+cl+'">'+tx+'</b>')+'<div><button class="btn o s" onclick="renMsg(\''+r.id+'\')">ข้อความ</button> <button class="btn g s" onclick="renDone(\''+r.id+'\')">'+(r.done?'ยกเลิกเสร็จ':'เสร็จแล้ว')+'</button> <button class="btn g s" onclick="editRen(\''+r.id+'\')">แก้ไข</button> <button class="btn g s" onclick="delRen(\''+r.id+'\')">ลบ</button></div></div>'}).join(''):'<div class="empty">'+none+'</div>'}
+function renDone(id){const r=D.ren.find(x=>x.id==id);if(!r)return;r.done=!r.done;let m='';
+if(r.done&&r.due){const nd=addY(r.due),pl=r.plate||'';if(!D.ren.some(x=>sameRen(x,r.cname,pl,r.kind,nd))){D.ren.push({id:uid(),cid:r.cid||'',cname:r.cname,plate:pl,kind:r.kind,co:r.co||'',due:nd,amt:r.amt,note:'',done:false,ts:nowIso()});m=' และเพิ่มรอบถัดไป '+tdate(nd)}}
+save();render();toast((r.done?'ทำเครื่องหมายเสร็จแล้ว':'ยกเลิกแล้ว')+m)}
+function delRen(id){const r=D.ren.find(x=>x.id==id);if(!r)return;ask('ลบรายการ '+esc(r.kind)+' ของ '+esc(r.cname)+' ?',()=>{D.ren=D.ren.filter(x=>x.id!=id);save();render();toast('ลบรายการแล้ว')})}
+function renText(r){const n=dDiff(r.due),who=/^คุณ/.test(r.cname)?r.cname.replace(/^คุณ\s*/,'คุณ '):'คุณ '+r.cname;
+return 'เรียน '+who+(r.plate?' ทะเบียน '+r.plate:'')+'\nขอแจ้งเตือน'+(r.kind=='ภาษี'?'ค่าภาษี':r.kind=='พ.ร.บ.'?'ค่า พ.ร.บ.':'ค่า'+r.kind)+(r.co?' '+r.co:'')+' ครบกำหนดวันที่ '+tdate(r.due)+(n>=0?' (อีก '+n+' วัน)':' (เลยกำหนดมา '+(-n)+' วัน)')+'\nสะดวกให้ดำเนินการต่ออายุเมื่อไหร่ แจ้งได้เลยนะ\n'+D.co.name}
+function renMsg(id){const r=D.ren.find(x=>x.id==id);if(!r)return;
+modal('ข้อความแจ้งเตือน','<textarea id="rmt" rows="6">'+esc(renText(r))+'</textarea><p style="margin:12px 0 0"><button class="btn o s" onclick="closeM();renOffer(\''+id+'\')">สร้างข้อความเสนอเบี้ยต่ออายุ →</button></p>',()=>{cpy($('#rmt').value)},'คัดลอกข้อความ')}
+function renOffer(id){const r=D.ren.find(x=>x.id==id);if(!r)return;const m=/ป\.(\S+)/.exec(r.kind),op=optN(),pl=r.plate||'',cu=D.cust.find(x=>x.id==r.cid)||D.cust.find(x=>x.name==r.cname&&(x.plate||'')==pl);if(r.co)op.co=r.co;
+MG.t='pr';MG.c={name:r.cname,plate:pl,nick:cu&&cu.nick||''};MG.pc=m&&CLS.includes(m[1])?m[1]:'1';MG.opts=[op,optN(),optN()];MG.pout='';go('msg')}
+function renFill(id){const c=D.cust.find(x=>x.id==id);if(c){$('#rn').value=c.name;$('#rp').value=c.plate||''}}
+function editRen(id){const o=D.ren.find(x=>x.id==id)||{cid:'',cname:'',plate:'',kind:'พ.ร.บ.',co:'',due:'',amt:'',note:''};
+modal(id?'แก้ไขรายการต่ออายุ':'เพิ่มรายการต่ออายุ',
+'<label class="f">เลือกจากฐานข้อมูลลูกค้า</label><select id="rc" onchange="renFill(this.value)"><option value="">— กรอกเอง —</option>'+D.cust.map(c=>'<option value="'+c.id+'"'+(o.cid==c.id?' selected':'')+'>'+esc(c.name)+(c.plate?' · '+esc(c.plate):'')+'</option>').join('')+'</select>'+
+'<div class="two"><div><label class="f">ชื่อลูกค้า *</label><input id="rn" value="'+esc(o.cname)+'"></div><div><label class="f">ทะเบียนรถ</label><input id="rp" value="'+esc(o.plate)+'"></div>'+
+'<div><label class="f">ประเภท</label><input id="rk" list="rkl" value="'+esc(o.kind)+'"><datalist id="rkl">'+RK.map(k=>'<option value="'+esc(k)+'">').join('')+'</datalist></div>'+
+'<div><label class="f">บริษัทประกัน</label><input id="rco" list="rcl" value="'+esc(o.co)+'"><datalist id="rcl">'+getCo().map(k=>'<option value="'+esc(k)+'">').join('')+'</datalist></div>'+
+'<div><label class="f">วันครบกำหนด *</label><input type="date" id="rd" value="'+esc(o.due)+'"></div><div><label class="f">ยอดเบี้ย/ค่าใช้จ่าย (บาท)</label><input id="ra" inputmode="decimal" value="'+esc(o.amt)+'"></div></div>'+
+'<label class="f">หมายเหตุ</label><input id="rno" value="'+esc(o.note)+'">',
+()=>{const n=$('#rn').value.trim(),due=$('#rd').value;if(!n){toast('กรุณากรอกชื่อลูกค้า');return false}if(!due){toast('กรุณาเลือกวันครบกำหนด');return false}
+const pl=$('#rp').value.trim(),cu=D.cust.find(x=>x.id==$('#rc').value)||D.cust.find(x=>x.name.trim()==n&&(x.plate||'').trim()==pl);
+const v={id:o.id||uid(),cid:cu?cu.id:'',cname:n,plate:pl,kind:$('#rk').value.trim()||'อื่นๆ',co:$('#rco').value.trim(),due:due,amt:nm($('#ra').value),note:$('#rno').value,done:!!o.done,ts:o.ts||nowIso()};
+const i=D.ren.findIndex(x=>x.id==v.id);if(i>=0)D.ren[i]=v;else D.ren.push(v);
+save();render();toast('บันทึกรายการแล้ว')})}
+
+/* ===== แปลงเอกสาร ===== */
+function convModal(id){const d=D.docs.find(x=>x.id==id);if(!d||d.inv)return;const bs=[];if(d.type=='QT')bs.push(['BL','ใบวางบิล']);bs.push(['INV','ใบแจ้งหนี้']);
+modal('แปลง '+d.no,'<p>สร้างเอกสารใหม่จาก '+esc(d.no)+' โดยคัดลอกข้อมูลลูกค้า'+(d.type=='QT'?'และรายการสินค้า/บริการ':'')+'ให้ (ใบแจ้งหนี้เป็นแบบสรุปเบี้ยประกัน ต้องกรอกตัวเลขเบี้ยเพิ่ม)</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+bs.map(b=>'<button class="btn" onclick="convDoc(\''+id+'\',\''+b[0]+'\')">สร้าง'+b[1]+'</button>').join('')+'</div>',null)}
+function convDoc(id,t){const d=D.docs.find(x=>x.id==id);if(!d)return;closeM();
+if(t=='INV'){editInv(null,d.cid,{src:id,top:{cname:d.cname,caddr:d.caddr},inv:{basis:'ตาม'+DT[d.type]+'เลขที่ '+d.no}});return}
+const n=JSON.parse(JSON.stringify(d));n.id=uid();n.type=t;n.no=sug(t);n.date=today();n.status='draft';n.dur='';
+const m=n.no.match(/-(\d+)$/);if(m)D.seq[t]=Math.max(D.seq[t]||0,+m[1]);
+D.docs.push(n);if(d.status=='draft')d.status='sent';save();render();editDoc(n.id);toast('สร้าง '+n.no+' จาก '+d.no+' แล้ว')}
+
+/* ===== สำรองข้อมูล ===== */
+function saveBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);try{localStorage.setItem('last_backup',today())}catch(e){}}
+function bkModal(){let lb='';try{lb=localStorage.getItem('last_backup')||''}catch(e){}
+modal('สำรองข้อมูล','<p style="margin-top:0;color:var(--m);font-size:14px">ข้อมูลตอนนี้: ลูกค้า '+D.cust.length+' · เอกสาร '+D.docs.length+' · ต่ออายุ '+D.ren.length+'<br>สำรองล่าสุดจากเครื่องนี้: '+(lb?tdate(lb):'ยังไม่เคย')+'</p><div style="display:flex;flex-direction:column;gap:10px"><button class="btn" onclick="bkJson()">ดาวน์โหลดไฟล์สำรอง (JSON) — ใช้กู้คืนได้ รวมรูปภาพ</button><button class="btn o" onclick="bkXlsx()">ดาวน์โหลดเป็น Excel — เปิดอ่านอย่างเดียว</button><button class="btn g" onclick="bkRestore()">กู้คืนจากไฟล์ JSON…</button></div><p style="font-size:13px;color:var(--m);margin-bottom:0">แนะนำให้สำรองอย่างน้อยเดือนละครั้ง Supabase แพ็กเกจฟรีไม่มีการสำรองให้</p>',null)}
+async function bkJson(){toast('กำลังเตรียมไฟล์สำรอง…');const X=JSON.parse(JSON.stringify(D)),F=[];['logo','sig','qr'].forEach(k=>F.push([X.co,k]));X.cust.forEach(c=>F.push([c,'img']));
+for(const f of F){const v=f[0][f[1]];if(typeof v==='string'&&/^https?:/.test(v)){try{const b=await (await fetch(v)).blob();f[0][f[1]]=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})}catch(e){}}}
+saveBlob('backup-'+today()+'.json',new Blob([JSON.stringify({app:K,exported:nowIso(),data:X})],{type:'application/json'}));toast('ดาวน์โหลดไฟล์สำรองแล้ว')}
+function bkXlsx(){const run=()=>{try{
+const rows={'ลูกค้า':D.cust.map(c=>({'ชื่อ':c.name,'ทะเบียนรถ':c.plate||'','ตัวแทน/ชื่อเล่น':c.nick||'','โทรศัพท์':c.tel||'','มือถือ':c.mob||'','อีเมล':c.email||'','ที่อยู่':c.addr||'','เลขผู้เสียภาษี':c.tax||'','บันทึก':c.note||''})),
+'เอกสาร':D.docs.map(d=>{const c=calc(d);return{'ประเภท':DT[d.type],'เลขที่':d.no,'วันที่':d.date,'สถานะ':ST[d.status]||d.status,'ลูกค้า':d.cname,'ยอดสุทธิ':c.tot,'ค่าคอมมิชชัน':c.com,'ตัวแทน':d.agent||(d.inv&&d.inv.agent)||'','หมายเหตุ':d.note||''}}),
+'รายการในเอกสาร':[],
+'ต่ออายุ':D.ren.map(r=>({'ลูกค้า':r.cname,'ทะเบียนรถ':r.plate||'','ประเภท':r.kind,'บริษัท':r.co||'','วันครบกำหนด':r.due,'ยอด':nm(r.amt),'สถานะ':r.done?'เสร็จแล้ว':'รอดำเนินการ','หมายเหตุ':r.note||''})),
+'ปฏิทิน':D.ev.map(e=>({'วันที่':e.date,'เวลา':e.time||'','หัวข้อ':e.title,'รายละเอียด':e.note||''})),
+'โพสต์อิท':D.notes.map(n=>({'ข้อความ':n.t,'สี':n.c}))};
+D.docs.forEach(d=>(d.items||[]).forEach((i,k)=>rows['รายการในเอกสาร'].push({'เลขที่':d.no,'ประเภท':DT[d.type],'ลำดับ':k+1,'รายการ':i.n,'รายละเอียด':i.d||'','หน่วย':i.u||'','จำนวน':+i.q||0,'ราคา/หน่วย':+i.p||0,'รวม':(+i.q||0)*(+i.p||0)})));
+const wb=XLSX.utils.book_new();Object.keys(rows).forEach(k=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows[k]),k));
+XLSX.writeFile(wb,'backup-'+today()+'.xlsx');try{localStorage.setItem('last_backup',today())}catch(e){}toast('ดาวน์โหลด Excel แล้ว')}catch(e){toast('สร้างไฟล์ Excel ไม่สำเร็จ')}};
+if(window.XLSX){run();return}toast('กำลังเตรียมไฟล์ Excel…');
+const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=run;s.onerror=()=>toast('โหลดตัวสร้าง Excel ไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ต');document.head.appendChild(s)}
+function bkRestore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
+i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){toast('ไฟล์ไม่ถูกต้อง');return}
+const X=o&&o.data?o.data:o;if(!X||!X.co||!Array.isArray(X.cust)||!Array.isArray(X.docs)){toast('ไม่ใช่ไฟล์สำรองของระบบนี้');return}
+ask('กู้คืนจากไฟล์นี้? ข้อมูลปัจจุบันทั้งหมด (รวมถึงบน Supabase) จะถูกแทนที่ด้วย ลูกค้า '+X.cust.length+' และเอกสาร '+X.docs.length+' รายการ ควรดาวน์โหลดไฟล์สำรองของปัจจุบันไว้ก่อน',()=>{
+['ev','notes','ren'].forEach(k=>{if(!Array.isArray(X[k]))X[k]=[]});if(!X.seq)X.seq={QT:0,BL:0,INV:0};D=X;save();render();toast('กู้คืนข้อมูลแล้ว')})};r.readAsText(f)};i.click()}
 
 /* ===== ลูกค้า ===== */
 let cq='';
@@ -516,16 +606,34 @@ function delNote(id){ask('ลบโพสต์อิทนี้?',()=>{D.notes
 
 /* ===== Supabase: ล็อกอิน + ซิงก์ข้อมูล ===== */
 const CLOUD={url:'https://fscvbdgojkzbwfszteyy.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzY3ZiZGdvamt6Yndmc3p0ZXl5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5Nzg4NzAsImV4cCI6MjExMTU1NDg3MH0._QkzGd0ic_ObNsWhbcnPkSbzC6V1KjNJdtpEH2z-GHk'};
-let SB=null,USER=null,CSY=false,CPEND=false,SIG={},KEYS={};
+let SB=null,USER=null,CSY=false,CPEND=false,SIG={},KEYS={},IMGP=new Set(),REN_OK=true,CONVSRC='';
+/* ---- รูปภาพ: เก็บใน Supabase Storage (bucket "images") ฐานข้อมูลเก็บแค่ลิงก์ ---- */
+const IMGB='images',IMGM='/object/public/'+IMGB+'/';
+const isData=s=>typeof s==='string'&&s.indexOf('data:')===0;
+const imgPath=u=>{u=String(u||'');const i=u.indexOf(IMGM);return i<0?null:decodeURIComponent(u.slice(i+IMGM.length).split('?')[0])};
+const IMGF=()=>{const a=[];['logo','sig','qr'].forEach(k=>a.push([D.co,k,k]));D.cust.forEach(c=>a.push([c,'img','cust']));return a};
+const imgPaths=()=>{const s=new Set();IMGF().forEach(f=>{const p=imgPath(f[0][f[1]]);if(p)s.add(p)});return s};
+async function upImg(dataUrl,kind){const b=await (await fetch(dataUrl)).blob(),ext=b.type=='image/png'?'png':'jpg',p=USER.id+'/'+kind+'-'+uid()+'.'+ext;
+await Q(SB.storage.from(IMGB).upload(p,b,{contentType:b.type||'image/jpeg',cacheControl:'31536000',upsert:false}));
+return SB.storage.from(IMGB).getPublicUrl(p).data.publicUrl}
+async function uploadImgs(){const todo={};IMGF().forEach(f=>{const v=f[0][f[1]];if(isData(v)&&!todo[v])todo[v]=f[2]});
+const keys=Object.keys(todo);if(!keys.length)return 0;const map={};
+for(const v of keys)map[v]=await upImg(v,todo[v]);
+IMGF().forEach(f=>{const v=f[0][f[1]];if(map[v])f[0][f[1]]=map[v]});
+try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}
+return keys.length}
+async function cleanImgs(){const cur=imgPaths(),gone=[...IMGP].filter(p=>!cur.has(p));
+for(let i=0;i<gone.length;i+=50)await Q(SB.storage.from(IMGB).remove(gone.slice(i,i+50)));IMGP=cur}
 const isU=s=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s||'');
 const blank=v=>String(v==null?'':v).trim()==='';
 function cstat(t,bad){const e=$('#cs');if(e){e.textContent=t;e.style.color=bad?'#c0392b':'var(--m)'}}
 const Q=async p=>{const r=await p;if(r.error)throw r.error;return r.data};
 function fixIds(){let ch=0;const mp={};
 const fx=a=>a.forEach(x=>{if(!isU(x.id)){const n=uid();mp[x.id]=n;x.id=n;ch++}});
-fx(D.cust);fx(D.docs);fx(D.ev);fx(D.notes);
+fx(D.cust);fx(D.docs);fx(D.ev);fx(D.notes);fx(D.ren);
 D.docs.forEach(d=>{if(d.cid&&mp[d.cid])d.cid=mp[d.cid]});
 D.notes.forEach((x,i)=>{if(!x.ts){x.ts=new Date(Date.now()-i*1000).toISOString();ch++}});
+D.ren.forEach(x=>{if(!x.ts){x.ts=nowIso();ch++}});
 if(ch)try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 /* ---- แปลงข้อมูลในเว็บ -> แถวในฐานข้อมูล ---- */
 const B={
@@ -538,16 +646,19 @@ items=(d.items||[]).map((i,k)=>({document_id:d.id,user_id:USER.id,sort_order:k,n
 inv=v?{document_id:d.id,user_id:USER.id,due_date:v.due||null,policy_no:v.pol||'',location:v.loc||'',insurer:v.co||'',ins_type:v.type||'',agent:v.agent||'',sum_insured:nm(v.sum),basis:v.basis||'',net_premium:nm(v.net),stamp:nm(v.stamp),rate_com:nm(v.rc),rate_wht:nm(v.rw),rate_fee:nm(v.rf),cc_on:!!v.ccOn,rate_cc:nm(v.rcc),prb_on:!!v.pOn,prb_full:nm(v.pF),prb_net:nm(v.pN),prb_rate:nm(v.pr),prb_override:blank(v.pOv)?null:nm(v.pOv),wht1_on:!!v.wOn,wht1_rate:nm(v.wr),wht1_base:blank(v.wBase)?null:nm(v.wBase)}:null;
 return{doc,items,inv}},
 ev:e=>({id:e.id,user_id:USER.id,ev_date:e.date||today(),ev_time:e.time||'',title:e.title||'',note:e.note||'',color:e.color||'pink'}),
-note:n=>({id:n.id,user_id:USER.id,text:n.t||'',color:n.c||'pink',created_at:n.ts})};
+note:n=>({id:n.id,user_id:USER.id,text:n.t||'',color:n.c||'pink',created_at:n.ts}),
+ren:r=>({id:r.id,user_id:USER.id,customer_id:D.cust.some(c=>c.id==r.cid)?r.cid:null,cname:r.cname||'',plate:r.plate||'',kind:r.kind||'',insurer:r.co||'',due_date:r.due||null,amount:nm(r.amt),note:r.note||'',done:!!r.done,created_at:r.ts})};
 const SIGS=()=>{const m={},put=(t,k,r)=>m[t+':'+k]=JSON.stringify(r);
 put('company_settings',USER.id,B.co());['QT','BL','INV'].forEach(t=>put('doc_sequences',t,B.seq(t)));
 D.cust.forEach(c=>put('customers',c.id,B.cust(c)));D.docs.forEach(d=>put('documents',d.id,B.doc(d)));
-D.ev.forEach(e=>put('events',e.id,B.ev(e)));D.notes.forEach(n=>put('sticky_notes',n.id,B.note(n)));return m};
-const KEYSET=()=>({documents:D.docs.map(d=>d.id),customers:D.cust.map(c=>c.id),events:D.ev.map(e=>e.id),sticky_notes:D.notes.map(n=>n.id),insurance_companies:(D.insCo||[]).slice()});
+D.ev.forEach(e=>put('events',e.id,B.ev(e)));D.notes.forEach(n=>put('sticky_notes',n.id,B.note(n)));if(REN_OK)D.ren.forEach(r=>put('renewals',r.id,B.ren(r)));return m};
+const KEYSET=()=>({documents:D.docs.map(d=>d.id),customers:D.cust.map(c=>c.id),events:D.ev.map(e=>e.id),sticky_notes:D.notes.map(n=>n.id),renewals:D.ren.map(r=>r.id),insurance_companies:(D.insCo||[]).slice()});
 async function push(t,rows,cf,opt){for(let i=0;i<rows.length;i+=12)await Q(SB.from(t).upsert(rows.slice(i,i+12),Object.assign({onConflict:cf},opt||{})))}
 async function syncCloud(){
 if(!SB||!USER)return;if(CSY){CPEND=true;return}CSY=true;CPEND=false;
+let imgErr='';
 try{fixIds();cstat('กำลังบันทึกขึ้น Supabase…');
+try{await uploadImgs()}catch(e){imgErr=(e&&e.message)||String(e)}
 const pend=(t,k,row)=>{const s=JSON.stringify(row);return SIG[t+':'+k]===s?null:{k:t+':'+k,s,row}};
 const run=async(t,items,cf)=>{items=items.filter(Boolean);if(!items.length)return;await push(t,items.map(x=>x.row),cf);items.forEach(x=>{SIG[x.k]=x.s})};
 await run('company_settings',[pend('company_settings',USER.id,B.co())],'user_id');
@@ -561,12 +672,14 @@ if(x.b.inv)await Q(SB.from('invoice_details').upsert(x.b.inv,{onConflict:'docume
 SIG[x.p.k]=x.p.s}}
 await run('events',D.ev.map(e=>pend('events',e.id,B.ev(e))),'id');
 await run('sticky_notes',D.notes.map(n=>pend('sticky_notes',n.id,B.note(n))),'id');
+if(REN_OK)await run('renewals',D.ren.map(r=>pend('renewals',r.id,B.ren(r))),'id');
 const co=(D.insCo||[]),oldCo=KEYS.insurance_companies||[],newCo=co.filter(n=>!oldCo.includes(n));
 if(newCo.length)await push('insurance_companies',newCo.map(n=>({user_id:USER.id,name:n})),'user_id,name',{ignoreDuplicates:true});
 const cur=KEYSET();
-for(const t of ['documents','customers','events','sticky_notes','insurance_companies']){const col=t=='insurance_companies'?'name':'id',gone=(KEYS[t]||[]).filter(k=>!cur[t].includes(k));
+for(const t of ['documents','customers','events','sticky_notes','insurance_companies'].concat(REN_OK?['renewals']:[])){const col=t=='insurance_companies'?'name':'id',gone=(KEYS[t]||[]).filter(k=>!cur[t].includes(k));
 for(let i=0;i<gone.length;i+=30)await Q(SB.from(t).delete().in(col,gone.slice(i,i+30)));gone.forEach(k=>delete SIG[t+':'+k]);KEYS[t]=cur[t]}
-cstat('บันทึกขึ้น Supabase แล้ว ✓')}
+if(!imgErr)try{await cleanImgs()}catch(e){}
+if(imgErr)cstat('บันทึกข้อมูลแล้ว แต่อัปโหลดรูปไป Storage ไม่สำเร็จ (รูปยังอยู่ในฐานข้อมูลชั่วคราว): '+imgErr+' — ตรวจว่ารัน storage.sql แล้ว',1);else cstat(REN_OK?'บันทึกขึ้น Supabase แล้ว ✓':'บันทึกแล้ว (รายการต่ออายุยังไม่ซิงก์ เพราะยังไม่ได้รัน renewals.sql)',!REN_OK)}
 catch(e){cstat('บันทึกขึ้น Supabase ไม่สำเร็จ: '+(e&&e.message||e),1)}
 CSY=false;if(CPEND)syncCloud()}
 let CTm;function cloudQueue(){if(!SB||!USER)return;clearTimeout(CTm);CTm=setTimeout(syncCloud,700)}
@@ -574,6 +687,7 @@ let CTm;function cloudQueue(){if(!SB||!USER)return;clearTimeout(CTm);CTm=setTime
 async function pullCloud(){
 const g=(t,o,asc)=>Q(SB.from(t).select('*').order(o,{ascending:asc}));
 const [co,sq,cu,dc,it,iv,ic,ev,nt]=await Promise.all([Q(SB.from('company_settings').select('*')),Q(SB.from('doc_sequences').select('*')),g('customers','created_at',true),g('documents','created_at',true),g('document_items','sort_order',true),Q(SB.from('invoice_details').select('*')),Q(SB.from('insurance_companies').select('*')),g('events','ev_date',true),g('sticky_notes','created_at',false)]);
+let rn=[];REN_OK=true;try{rn=await g('renewals','due_date',true)}catch(e){REN_OK=false}
 const empty=!co.length&&!cu.length&&!dc.length&&!ev.length&&!nt.length&&!ic.length;
 if(empty){fixIds();SIG={};KEYS={};await syncCloud();toast('ย้ายข้อมูลในเครื่องขึ้น Supabase แล้ว');return}
 const N=D;const nd={co:N.co,seq:Object.assign({QT:0,BL:0,INV:0},N.seq||{}),cust:[],docs:[],ev:[],notes:[],insCo:ic.map(x=>x.name)};
@@ -585,8 +699,9 @@ nd.docs=dc.map(d=>{const o={id:d.id,type:d.type,no:d.no,date:d.doc_date,cid:d.cu
 if(x)o.inv={co:x.insurer,type:x.ins_type,sum:x.sum_insured||'',pol:x.policy_no,loc:x.location,agent:x.agent,due:x.due_date||'',basis:x.basis,net:x.net_premium,stamp:x.stamp,rc:x.rate_com,rw:x.rate_wht,rf:x.rate_fee,ccOn:x.cc_on,rcc:x.rate_cc,pOn:x.prb_on,pF:x.prb_full,pN:x.prb_net,pr:x.prb_rate,pOv:x.prb_override==null?'':x.prb_override,wOn:x.wht1_on,wr:x.wht1_rate,wBase:x.wht1_base==null?'':x.wht1_base};return o});
 nd.ev=ev.map(e=>({id:e.id,date:e.ev_date,time:e.ev_time,title:e.title,note:e.note,color:e.color}));
 nd.notes=nt.map(n=>({id:n.id,t:n.text,c:n.color,ts:n.created_at}));
+nd.ren=REN_OK?rn.map(r=>({id:r.id,cid:r.customer_id||'',cname:r.cname,plate:r.plate,kind:r.kind,co:r.insurer,due:r.due_date||'',amt:r.amount,note:r.note,done:r.done,ts:r.created_at})):(D.ren||[]);
 D=nd;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}
-SIG=SIGS();KEYS=KEYSET();cstat('เชื่อมต่อ Supabase แล้ว ✓')}
+SIG=SIGS();KEYS=KEYSET();IMGP=imgPaths();cstat(REN_OK?'เชื่อมต่อ Supabase แล้ว ✓':'เชื่อมต่อแล้ว แต่ยังไม่มีตาราง renewals — รัน renewals.sql เพื่อซิงก์รายการต่ออายุ',!REN_OK)}
 /* ---- ล็อกอิน ---- */
 function showLogin(msg){$('#lg').classList.add('on');$('#lgm').textContent=msg||''}
 async function doLogin(){const em=$('#lge').value.trim(),pw=$('#lgp').value;if(!em||!pw){$('#lgm').textContent='กรุณากรอกอีเมลและรหัสผ่าน';return}
@@ -595,7 +710,7 @@ const r=await SB.auth.signInWithPassword({email:em,password:pw});$('#lgb').disab
 if(r.error){$('#lgm').textContent='เข้าสู่ระบบไม่สำเร็จ: '+r.error.message;return}
 $('#lgp').value='';await onLogin(r.data.user)}
 async function onLogin(u){USER=u;$('#lg').classList.remove('on');$('#lo').style.display='';cstat('กำลังโหลดข้อมูลจาก Supabase…');
-try{await pullCloud();render()}catch(e){USER=null;cstat('เชื่อมต่อฐานข้อมูลไม่ได้: '+(e&&e.message||e)+' (ยังใช้งานข้อมูลในเครื่องได้ แต่ยังไม่ซิงก์)',1);$('#lo').style.display='none';toast('ยังไม่ได้รัน schema.sql ใน Supabase หรืออินเทอร์เน็ตมีปัญหา')}}
+try{await pullCloud();try{const lb=localStorage.getItem('last_backup');if(!lb||(Date.now()-new Date(lb+'T00:00:00'))/864e5>30)setTimeout(()=>toast('ยังไม่ได้สำรองข้อมูลเกิน 30 วัน กด “สำรองข้อมูล” ที่มุมบนได้เลย'),1200)}catch(e){}render();if(IMGF().some(f=>isData(f[0][f[1]])))syncCloud()}catch(e){USER=null;cstat('เชื่อมต่อฐานข้อมูลไม่ได้: '+(e&&e.message||e)+' (ยังใช้งานข้อมูลในเครื่องได้ แต่ยังไม่ซิงก์)',1);$('#lo').style.display='none';toast('ยังไม่ได้รัน schema.sql ใน Supabase หรืออินเทอร์เน็ตมีปัญหา')}}
 async function cloudOut(){if(SB)await SB.auth.signOut();try{localStorage.removeItem(K)}catch(e){}location.reload()}
 function cloudInit(){if(!window.supabase){cstat('ออฟไลน์: โหลด Supabase ไม่ได้ (ข้อมูลเก็บในเครื่องเท่านั้น)',1);return}
 SB=window.supabase.createClient(CLOUD.url,CLOUD.key);
