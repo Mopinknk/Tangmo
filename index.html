@@ -84,9 +84,9 @@ table.it{width:100%;border-collapse:collapse}table.it td,table.it th{padding:4px
 .dt tbody tr.fl td{border-bottom:1px solid #000;padding:0}
 .dt .c{text-align:center}.dt .dd{white-space:pre-line;margin-top:4px}
 .dt tfoot td{padding:5px 8px}.dt .tl{text-align:right;font-weight:700;border:0}.dt .tv{border:1px solid #000;font-weight:700}
-.bt{display:flex;justify-content:space-between;gap:24px;margin-top:14px;align-items:flex-start;flex-wrap:wrap}.py{min-width:260px}
+.bt{display:flex;justify-content:space-between;gap:24px;margin-top:14px;align-items:flex-start;flex-wrap:nowrap}.py{flex:1 1 auto;min-width:0}
 .pq{display:flex;gap:6px;align-items:center;margin-top:4px}.pq img{width:120px;height:120px;object-fit:contain}
-.sg{display:grid;grid-template-columns:auto 1fr;gap:10px 8px;align-items:end;min-width:340px;margin-top:26px}
+.sg{display:grid;grid-template-columns:auto 1fr;gap:10px 8px;align-items:end;flex:0 0 300px;min-width:0;margin-top:26px}
 .sg .dot{border-bottom:1px dotted #444;text-align:center;min-height:26px;padding:0 6px}.sg .sgi{min-height:62px;display:flex;justify-content:center;align-items:flex-end}.sg img{max-height:60px;max-width:180px}.sg .an{text-align:center;margin-top:-6px}
 .com{margin-top:22px;padding:10px 14px;border:1px dashed var(--p);border-radius:6px;font-size:13px;font-family:var(--ff)}
 #toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--t);color:#fff;padding:10px 22px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0)}
@@ -95,12 +95,19 @@ header{padding:0 14px}main{margin-left:0;padding:20px 16px 96px}
 #nav{top:auto;bottom:0;left:0;right:0;width:auto;flex-direction:row;border-right:0;border-top:1px solid var(--l);padding:4px;justify-content:space-around;gap:0}
 #nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;border-left:0;border-top:3px solid transparent;border-radius:0}
 #nav button.on{border-top-color:var(--p)}
-.two,.cols,.stats{grid-template-columns:1fr}.paper{padding:18px 14px;min-height:0}.inf{grid-template-columns:1fr}.ph{flex-wrap:wrap}.sg{min-width:0;width:100%}.cal .d{min-height:44px;padding:3px 4px}
+.two,.cols,.stats{grid-template-columns:1fr}.paper{padding:18px 14px;min-height:0}.paper.land{min-height:0;padding:18px 14px}.ivc{grid-template-columns:1fr}.inf{grid-template-columns:1fr}.ph{flex-wrap:wrap}.sg{min-width:0;width:100%;flex:1 1 100%}.bt{flex-wrap:wrap}.cal .d{min-height:44px;padding:3px 4px}
 }
 @page{size:A4;margin:12mm}
 @media print{body{background:#fff}header,main,#nav,#md,#toast,.pvt{display:none!important}#pv{position:static;display:block;background:none;padding:0;overflow:visible}.paper{box-shadow:none;max-width:none;width:auto;min-height:0;margin:0;padding:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}}
 .mg{max-width:760px}
 #nav button{position:relative}
+.paper.land{width:1123px;min-height:794px;padding:22px 32px}
+.paper.land .iv h1{margin:0 0 8px;font-size:19px}
+.ivh{display:flex;gap:34px;flex-wrap:wrap}.paper.land .ivh b{width:auto}.paper.land .ivh div{line-height:1.6}
+.ivc{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start}
+.paper.land .ivt{font-size:12.5px;margin-bottom:8px}.paper.land .ivt th,.paper.land .ivt td{padding:2px 6px}.paper.land .ivt th.h{font-size:14px;padding:4px}
+.ivt th.w1{width:36px}.ivt th.w4{width:50px}.ivt th.w5{width:84px}
+.paper.land .ivs{margin:4px 0 10px}.paper.land .ivg .sgl{height:44px}.paper.land .ivb .pq img{width:96px;height:96px}
 .paper .dt th,.paper h1,.paper b,.paper strong,.paper .dt .tl,.paper .dt .tv,.paper .ivt th,.paper .ivt .lb,.paper .ivt tr.sm td{font-weight:var(--db,700)}
 .pvt{flex-wrap:wrap;align-items:center}.pvt label{color:#fff;font-size:13px}.pvt select{width:auto;padding:6px 8px;background:#fff}
 .bd{background:#d94b4b;color:#fff;border-radius:10px;font-size:11px;font-weight:600;padding:0 6px;margin-left:auto;line-height:17px}
@@ -343,7 +350,7 @@ save();render();toast('บันทึก '+EI.no+' แล้ว')}
 function viewInv(d){const v=d.inv,r=invCalc(v),co=D.co,m=x=>money(x);let k=0;
 const h=(a,b)=>`<div><b>${a}</b><span>:</span><span>${b}</span></div>`;
 const tr=(label,basis,rate,amt,note,cls)=>`<tr${cls?' class="'+cls+'"':''}><td class="c">${++k}</td><td>${label}</td><td>${basis}</td><td class="c">${rate}</td><td class="r">${amt}</td><td>${note}</td></tr>`;
-const head=`<thead><tr><th style="width:52px">ลำดับ</th><th>รายการ</th><th style="width:27%">ฐานคำนวณ</th><th style="width:70px">อัตรา</th><th style="width:116px">จำนวนเงิน (บาท)</th><th style="width:20%">หมายเหตุ</th></tr></thead>`;
+const head=`<thead><tr><th class="w1">ลำดับ</th><th>รายการ</th><th>ฐานคำนวณ</th><th class="w4">อัตรา</th><th class="w5">จำนวนเงิน (บาท)</th><th>หมายเหตุ</th></tr></thead>`;
 const pc=x=>String(+nm(x))+'%';
 let a=tr('เบี้ยประกันภัยสุทธิ',esc(v.basis),'-',m(r.net),'');
 a+=tr('อากรแสตมป์',esc(v.basis),'-',m(r.st),'')+tr('ภาษีมูลค่าเพิ่ม',esc(v.basis),'-',m(r.vat),'');
@@ -354,15 +361,15 @@ b+=tr('คอมมิชชั่นสุทธิ','คอมมิชชั�
 if(v.pOn)b+=tr('ค่าพรบ','คิดหลักการเดียวกับประกัน',pc(v.pr),m(r.pb),'ยอดหักค่าคอม');
 if(v.wOn)b+=tr('หัก ณ ที่จ่ายเบี้ยประกัน','หัก ภาษี ณ ที่จ่าย',pc(v.wr),m(r.w1),'');
 b+=tr('คงเหลือชำระเบี้ยประกัน','เบี้ยประกันรวม - คอมมิชชั่นสุทธิ','-',m(r.fin),'','sm');
-$('#pvb').innerHTML=`<div class="paper"><div class="pw iv"><h1><u>ใบแจ้งหนี้ / สรุปยอดชำระเบี้ยประกัน</u></h1>
+setPage(true);$('#pvb').innerHTML=`<div class="paper land"><div class="pw iv"><h1><u>ใบแจ้งหนี้ / สรุปยอดชำระเบี้ยประกัน</u></h1>
 <div class="ivh">${h('เลขที่ใบแจ้งหนี้',esc(d.no))}${h('วันที่ออกเอกสาร',tdate(d.date))}${h('วันครบกำหนดชำระ',v.due?tdate(v.due):'')}</div>
-<table class="ivt"><tr><th class="h" colspan="4">ข้อมูลลูกค้า / รายละเอียดกรมธรรม์</th></tr>
+<div class="ivc"><div><table class="ivt"><tr><th class="h" colspan="4">ข้อมูลลูกค้า / รายละเอียดกรมธรรม์</th></tr>
 <tr><td class="lb">ชื่อลูกค้า/ผู้เอาประกัน</td><td>${esc(d.cname)}</td><td class="lb">กรมธรรม์เลขที่</td><td>${esc(v.pol)}</td></tr>
 <tr><td class="lb">ที่อยู่</td><td>${esc(d.caddr)}</td><td class="lb">สถานที่ตั้ง</td><td>${esc(v.loc)}</td></tr>
 <tr><td class="lb">บริษัทประกัน</td><td>${esc(v.co)}</td><td class="lb">ประเภทประกัน</td><td>${esc(v.type)}</td></tr>
 <tr><td class="lb">ตัวแทน</td><td>${esc(v.agent)}</td><td class="lb">จำนวนเงินเอาประกัน</td><td>${nm(v.sum)?fn(v.sum):esc(v.sum)}</td></tr></table>
-<table class="ivt"><tr><th class="h" colspan="6">รายละเอียดเบี้ยประกัน</th></tr>${head.replace('<thead>','').replace('</thead>','')}${a}</table>
-<table class="ivt"><tr><th class="h" colspan="6">ตารางวิธีคำนวณ</th></tr>${head.replace('<thead>','').replace('</thead>','')}${b}</table>
+<table class="ivt"><tr><th class="h" colspan="6">รายละเอียดเบี้ยประกัน</th></tr>${head.replace('<thead>','').replace('</thead>','')}${a}</table></div><div>
+<table class="ivt"><tr><th class="h" colspan="6">ตารางวิธีคำนวณ</th></tr>${head.replace('<thead>','').replace('</thead>','')}${b}</table></div></div>
 <div class="ivs"><b>จำนวนเงินรวมทั้งสิ้น</b><b>${bahtText(r.fin)}</b></div>
 <div class="ivb"><div><u>รายละเอียดการชำระเงิน</u><div class="pq">${co.qr?'<img src="'+co.qr+'">':''}<div><div><b>ชื่อบัญชี : ${esc(co.accname)}</b></div><div><b>เลขบัญชี : ${esc(co.bank)} ${esc(co.accno)}</b></div></div></div></div>
 <div class="ivg"><div class="sgl">${co.sig?'<img src="'+co.sig+'">':''}</div><div>ผู้อนุมัติ</div><div>${esc(co.appr)}</div></div></div></div></div>`;
@@ -371,7 +378,7 @@ $('#pv').classList.add('on')}
 let CUR='';
 function viewDoc(id){
 CUR=(D.docs.find(x=>x.id==id)||{}).no||'document';
-{const dd=D.docs.find(x=>x.id==id);if(dd&&dd.inv){viewInv(dd);return}}
+{const dd=D.docs.find(x=>x.id==id);if(dd&&dd.inv){viewInv(dd);return}}setPage(false);
 const d=D.docs.find(x=>x.id==id),c=calc(d),co=D.co,q=d.type=='QT',u=!q,nc=u?6:5,nm=DT[d.type];
 const L=(l,v)=>'<div>'+l+' : '+esc(v)+'</div>',R=(l,v)=>'<b>'+l+' :</b><span>'+v+'</span>';
 const rows=d.items.map((i,k)=>'<tr><td class="c">'+(k+1)+'</td><td>'+(q?'<b>'+esc(i.n)+'</b>':esc(i.n))+(i.d?'<div class="dd">'+esc(i.d)+'</div>':'')+'</td><td class="c">'+i.q+'</td>'+(u?'<td class="c">'+esc(i.u)+'</td>':'')+'<td class="r">'+money(i.p)+'</td><td class="r">'+money(i.q*i.p)+'</td></tr>').join('');
@@ -396,17 +403,19 @@ function setDS(){DS={c:$('#dsc').value,w:$('#dsw').value,b:$('#dsb').value};try{
 applyDS();
 function saveImg(){
 const el=document.querySelector('#pvb .paper');if(!el){toast('ไม่พบเอกสารที่จะบันทึก');return}
-const run=()=>{toast('กำลังสร้างรูปภาพ A4...');
+const L=el.classList.contains('land');
+const run=()=>{toast('กำลังสร้างรูปภาพ A4'+(L?' แนวนอน':'')+'...');
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>html2canvas(el,{scale:2.5,backgroundColor:'#ffffff',useCORS:true,windowWidth:1000,
 ignoreElements:e=>e.classList&&e.classList.contains('no-print'),
-onclone:d=>{const p=d.querySelector('#pvb .paper');p.style.width='794px';p.style.maxWidth='none';p.style.minHeight='1123px';p.style.boxShadow='none';p.style.margin='0';const w=p.querySelector('.pw');if(w)w.style.overflow='visible'}}))
-.then(c=>{const W=c.width,H=Math.round(W*297/210),n=c.height<=H+12?1:Math.ceil(c.height/H),base=CUR.replace(/[^\w.\-ก-๙]+/g,'_');
+onclone:d=>{const p=d.querySelector('#pvb .paper');p.style.width=(L?1123:794)+'px';p.style.maxWidth='none';p.style.minHeight=(L?794:1123)+'px';p.style.boxShadow='none';p.style.margin='0';const w=p.querySelector('.pw');if(w)w.style.overflow='visible'}}))
+.then(c=>{const W=c.width,H=Math.round(W*(L?210/297:297/210)),n=c.height<=H+12?1:Math.ceil(c.height/H),base=CUR.replace(/[^\w.\-ก-๙]+/g,'_');
 for(let i=0;i<n;i++){const pc=document.createElement('canvas');pc.width=W;pc.height=H;const x=pc.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.drawImage(c,0,i*H,W,Math.min(H,c.height-i*H),0,0,W,Math.min(H,c.height-i*H));
 setTimeout(()=>pc.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=base+(n>1?'_หน้า'+(i+1):'')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},'image/png'),i*500)}
 toast(n>1?'บันทึกรูปภาพ A4 '+n+' หน้าแล้ว':'บันทึกรูปภาพ A4 แล้ว')})
 .catch(()=>toast('สร้างรูปภาพไม่สำเร็จ ลองใหม่อีกครั้ง'))};
 if(window.html2canvas){run();return}
 const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=run;sc.onerror=()=>toast('โหลดตัวช่วยสร้างรูปไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ต');document.head.appendChild(sc)}
+function setPage(land){let e=document.getElementById('pgs');if(!e){e=document.createElement('style');e.id='pgs';document.body.appendChild(e)}e.textContent='@page{size:A4 '+(land?'landscape':'portrait')+';margin:12mm}'}
 function closePv(){$('#pv').classList.remove('on')}
 
 /* ===== สร้างข้อความ: ทำรายการค่าใช้จ่าย / เสนอเบี้ยประกัน ===== */
@@ -535,7 +544,7 @@ save();render();toast('บันทึกรายการแล้ว')})}
 function convModal(id){const d=D.docs.find(x=>x.id==id);if(!d||d.inv)return;const bs=[];if(d.type=='QT')bs.push(['BL','ใบวางบิล']);bs.push(['INV','ใบแจ้งหนี้']);
 modal('แปลง '+d.no,'<p>สร้างเอกสารใหม่จาก '+esc(d.no)+' โดยคัดลอกข้อมูลลูกค้า'+(d.type=='QT'?'และรายการสินค้า/บริการ':'')+'ให้ (ใบแจ้งหนี้เป็นแบบสรุปเบี้ยประกัน ต้องกรอกตัวเลขเบี้ยเพิ่ม)</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+bs.map(b=>'<button class="btn" onclick="convDoc(\''+id+'\',\''+b[0]+'\')">สร้าง'+b[1]+'</button>').join('')+'</div>',null)}
 function convDoc(id,t){const d=D.docs.find(x=>x.id==id);if(!d)return;closeM();
-if(t=='INV'){editInv(null,d.cid,{src:id,top:{cname:d.cname,caddr:d.caddr},inv:{basis:'ตาม'+DT[d.type]+'เลขที่ '+d.no}});return}
+if(t=='INV'){editInv(null,d.cid,{src:id,top:{cname:d.cname,caddr:d.caddr},inv:{}});return}
 const n=JSON.parse(JSON.stringify(d));n.id=uid();n.type=t;n.no=sug(t);n.date=today();n.status='draft';n.dur='';
 const m=n.no.match(/-(\d+)$/);if(m)D.seq[t]=Math.max(D.seq[t]||0,+m[1]);
 D.docs.push(n);if(d.status=='draft')d.status='sent';save();render();editDoc(n.id);toast('สร้าง '+n.no+' จาก '+d.no+' แล้ว')}
