@@ -659,7 +659,7 @@ if(ex){
 h+='<div class="mgs"><h4>ข้อมูลลูกค้า</h4><div class="mgg"><div>'+nameBox()+'</div><div>'+mI('c.plate',c.plate,'ทะเบียนรถ')+'</div><div class="w">'+mI('c.nick',c.nick,'ชื่อตัวแทน / ชื่อเล่นลูกค้า (แสดงในวงเล็บ)')+'</div></div>'+mHist()+'</div>';
 h+='<div class="mgs"><h4>ค่า พ.ร.บ.</h4><div class="mgg"><div>'+mM('prb.a',MG.prb.a)+'</div><div>'+mS('prb.m',MG.prb.m,MODES,1)+'</div>'+(MG.prb.m=='range'?'<div class="w"><div class="mgg3"><div><small>เริ่มคุ้มครอง</small>'+mD('prb.d1',MG.prb.d1)+'</div><div><small>สิ้นสุด</small>'+mD('prb.d2',MG.prb.d2)+'</div><div><small>ครบกำหนด</small>'+mD('prb.d3',MG.prb.d3)+'</div></div></div>':'<div class="w">'+mD('prb.d3',MG.prb.d3)+'</div>')+'</div></div>';
 h+='<div class="mgs"><h4>ค่าภาษี</h4><div class="mgg"><div>'+mM('tax.a',MG.tax.a)+'</div><div>'+mD('tax.d3',MG.tax.d3)+'</div></div></div>';
-h+='<div class="mgs"><h4>ค่าประกันภัย <button class="btn o s" type="button" onclick="coMgr()">จัดการบริษัท</button></h4>'+MG.ins.map((o,i)=>'<div class="mgo">'+(MG.ins.length>1?rm('ins',i):'')+'<div class="mgg3">'+mS('ins.'+i+'.t',o.t,ITYPE,1,'-- ประเภท --')+(!o.t||o.t==ITYPE[0]?mS('ins.'+i+'.cls',o.cls,CLS):'<div></div>')+mC('ins.'+i+'.co',o.co)+'</div><div class="mgg" style="margin-top:10px"><div>'+mI('ins.'+i+'.sum',o.sum,'ทุนประกัน','inputmode="decimal"')+'</div><div>'+mS('ins.'+i+'.rep',o.rep,['อู่','ห้าง'])+'</div><div>'+mM('ins.'+i+'.cur',o.cur,'เบี้ยปีนี้')+'</div><div>'+mM('ins.'+i+'.prev',o.prev,'เบี้ยปีที่แล้ว')+'</div><div class="w">'+mDates('ins.'+i,o)+'</div></div></div>').join('')+'<button class="btn o s" type="button" onclick="mAdd(\'ins\')">+ เพิ่มประกันภัย</button></div>';
+h+='<div class="mgs"><h4>ค่าประกันภัย <button class="btn o s" type="button" onclick="coMgr()">จัดการบริษัท</button></h4>'+MG.ins.map((o,i)=>'<div class="mgo">'+(MG.ins.length>1?rm('ins',i):'')+'<div class="mgg3">'+mS('ins.'+i+'.t',o.t,ITYPE,1,'-- ประเภท --')+(!o.t||o.t==ITYPE[0]?mS('ins.'+i+'.cls',o.cls,CLS):'<div></div>')+mC('ins.'+i+'.co',o.co)+'</div><div class="mgg" style="margin-top:10px"><div'+(isMotor(o)?'':' class="w"')+'>'+mI('ins.'+i+'.sum',o.sum,'ทุนประกัน','inputmode="decimal"')+'</div>'+(isMotor(o)?'<div>'+mS('ins.'+i+'.rep',o.rep,['อู่','ห้าง'])+'</div>':'')+'<div>'+mM('ins.'+i+'.cur',o.cur,'เบี้ยปีนี้')+'</div><div>'+mM('ins.'+i+'.prev',o.prev,'เบี้ยปีที่แล้ว')+'</div><div class="w">'+mDates('ins.'+i,o)+'</div></div></div>').join('')+'<button class="btn o s" type="button" onclick="mAdd(\'ins\')">+ เพิ่มประกันภัย</button></div>';
 h+='<div class="mgs"><h4>ค่าใช้จ่ายอื่นๆ</h4><div class="mgg">'+MG.oth.map((o,i)=>'<div class="mgoth">'+mI('oth.'+i+'.n',o.n,'ชื่อ เช่น ตรอ')+mM('oth.'+i+'.a',o.a)+rm('oth',i)+'</div>').join('')+'</div><button class="btn o s" type="button" style="margin-top:10px" onclick="mAdd(\'oth\')">+ เพิ่มค่าใช้จ่าย</button></div>';
 }else{
 h+='<div class="mgs"><h4>ข้อมูลลูกค้า &amp; ชั้นประกัน</h4><div class="mgg3">'+nameBox()+mI('c.plate',c.plate,'ทะเบียนรถ')+mS('pc',MG.pc,CLS.map(x=>[x,'ชั้น '+x]))+'</div>'+mHist()+'</div>';
@@ -677,6 +677,7 @@ if(o&&c.pre&&c.pre!='คุณ')o.name=n;
 if(o){if(pl&&!o.plate)o.plate=pl;if(nk)o.nick=nk}else D.cust.push({id:uid(),name:n,tel:'',mob:'',email:'',addr:'',tax:'',note:'',img:'',plate:pl,nick:nk});save()}
 function done(){render();const e=$('#mgo');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'})}
 const one=t=>t.replace(/[^\S\n]+/g,' ');
+const isMotor=o=>!o.t||o.t==ITYPE[0];
 function genEx(){const c=MG.c,n=fixName();if(!n){toast('กรุณากรอกชื่อลูกค้า');return}
 const L=[];let tot=0;
 const hd='รายการค่าใช้จ่าย  '+c.pre+n+(c.plate.trim()?'  '+c.plate.trim():'')+(c.nick.trim()?' ('+c.nick.trim()+')':'');
@@ -684,7 +685,7 @@ if(nm(MG.prb.a)||dtx(MG.prb)){tot+=nm(MG.prb.a);L.push(['ค่าพรบ'+(nm
 if(nm(MG.tax.a)||MG.tax.d3){tot+=nm(MG.tax.a);L.push(['ค่าภาษี'+(nm(MG.tax.a)?'  '+fn(MG.tax.a)+' บาท':''),MG.tax.d3?'ครบกำหนด '+fd(MG.tax.d3):''].filter(Boolean).join('  '))}
 MG.ins.forEach(o=>{if(!nm(o.cur)&&!dtx(o))return;tot+=nm(o.cur);
 const lb=o.t==ITYPE[1]?'ค่าประกัน PA':o.t==ITYPE[2]?'ค่าประกันอัคคีภัย':'ค่าประกัน ป.'+o.cls;
-L.push([lb,o.co,nm(o.sum)?'ทุน '+fn(o.sum):'',nm(o.cur)?'เบี้ย'+o.rep+' '+fn(o.cur)+' บาท':'',nm(o.prev)?'(เบี้ยปีที่แล้ว '+fn(o.prev)+' บาท)':'',dtx(o)].filter(Boolean).join(' '))});
+L.push([lb,o.co,nm(o.sum)?'ทุน '+fn(o.sum):'',nm(o.cur)?'เบี้ย'+(isMotor(o)?o.rep:'')+' '+fn(o.cur)+' บาท':'',nm(o.prev)?'(เบี้ยปีที่แล้ว '+fn(o.prev)+' บาท)':'',dtx(o)].filter(Boolean).join(' '))});
 MG.oth.forEach(o=>{if(!nm(o.a))return;tot+=nm(o.a);L.push('ค่า'+(o.n.trim()||'อื่นๆ')+'  '+fn(o.a)+' บาท')});
 if(!L.length){toast('กรุณากรอกจำนวนเงินหรือวันครบกำหนดอย่างน้อย 1 รายการ');return}
 MG.out=hd+'\n'+L.join('\n')+(tot?'\nรวม '+fn(tot)+' บาท':'');MG.out=one(MG.out);mSave();const want=!!MG.ren,nr=want?renCapture():0;if(nr)save();MG.ren=false;done();toast(nr?'สร้างข้อความแล้ว และเพิ่มเข้ารายการต่ออายุแล้ว':want?'สร้างข้อความแล้ว (ไม่มีรายการต่ออายุใหม่ให้เพิ่ม)':'สร้างข้อความแล้ว')}
